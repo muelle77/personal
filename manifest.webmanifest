@@ -1,0 +1,31 @@
+{
+  "name": "Muelle 77 · Personal",
+  "short_name": "M77 Personal",
+  "description": "Panel de los meseros del Muelle 77: sellos, premios y caja.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5EBDA",
+  "theme_color": "#072E43",
+  "icons": [
+    {
+      "src": "/muelle77/img/icon-personal-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/muelle77/img/icon-personal-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/muelle77/img/icon-personal-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
+}
