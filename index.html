@@ -3447,6 +3447,8 @@ var M77LOGO = {
   function liveCheck(force) {
     if (document.hidden) return;
     if ((APP === 'personal' || APP === 'admin') && !S.admin) return;
+    // clientes: cada 15 s para no saturar el servidor; cada 5 s mientras muestran su QR o un código en caja
+    ;
     req('cambios', {}, { quiet: true, again: true, bg: true }).then(function (r) {
       if (!r || !r.ok) { if (r && r.red && ++LIVE.fails >= 2) liveBar('off'); return; }
       if (LIVE.fails >= 2) liveBar(''); LIVE.fails = 0; LIVE.at = Date.now();
@@ -3704,7 +3706,7 @@ var M77LOGO = {
     var hw = $('.hd .who b', s); if (hw) hw.textContent = who() + ' · ' + (socio() ? 'Socio' : 'Mesero');
     wb.innerHTML = 'Entraste como <b>' + esc(who()) + '</b> · ' + (socio() ? 'Socio' : 'Mesero') + '<span data-act="logout" role="button" tabindex="0">Cambiar</span>';
     var pi = $('.pinst', s); if (!pi && !installed() && APP !== 'demo') { wb.insertAdjacentHTML('afterend', '<div class="pinst">' + hinstHtml() + '</div>'); }
-    var secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm)', s);
+    var secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm):not(.clis)', s);
     // fotos por aprobar
     var ph = secs[0];
     ph.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Fotos por aprobar</div><span class="chip c2" style="pointer-events:none">' + S.photos.length + '</span></div>' +
@@ -3722,6 +3724,7 @@ var M77LOGO = {
     $$('.lg', lg).forEach(function (x) { x.remove(); });
     lg.insertAdjacentHTML('beforeend', S.log.slice(0, 6).map(function (e) { return '<div class="lg"><span class="tm">' + esc(e[0]) + '</span><span>' + e[1] + '</span></div>'; }).join(''));
     var vt = $('.chip', lg); if (vt) { vt.setAttribute('data-act', 'log-all'); vt.setAttribute('role', 'button'); }
+    ;
     panelTabs(s, secs);
   }
   /* ---------- pestañas del panel: cada una muestra solo lo suyo (administrador: 5, meseros: 3) ---------- */
@@ -3740,7 +3743,7 @@ var M77LOGO = {
     if (c.contains('sell') || c.contains('gcards')) return 'caja';
     if (c.contains('sala') || c.contains('wins')) return P ? 'juegos' : 'caja';
     if (c.contains('today') || c.contains('whob') || c.contains('kp')) return 'hoy';
-    if (c.contains('claims') || c.contains('proofs') || c.contains('concurso') || c.contains('advids')) return 'clientes';
+    if (c.contains('clis') || c.contains('claims') || c.contains('proofs') || c.contains('concurso') || c.contains('advids')) return 'clientes';
     if (c.contains('dishes') || c.contains('stadm') || c.contains('ctrl') || c.contains('costs')) return 'premios';
     if (c.contains('bkp')) return 'ajustes';
     if (x === secs[0]) return P ? 'hoy' : 'clientes';
@@ -3761,7 +3764,7 @@ var M77LOGO = {
     else if (hint) hint.remove();
   }
   function goTab(k, then) {
-    LOC.ptab = k; save(); panelTabs(sec('panel'), $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm)', sec('panel')));
+    LOC.ptab = k; save(); panelTabs(sec('panel'), $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm):not(.clis)', sec('panel')));
     window.scrollTo({ top: 0 }); if (then) setTimeout(then, 60);
   }
   // acceso del personal: solo lo ven y lo cambian los socios
@@ -4053,6 +4056,10 @@ var M77LOGO = {
   }
   
   // contest: the socio picks the most creative photo (this month, or last month if nobody picked one)
+  /* ---------- (A1/A2/A5) clientes: buscador, ficha y deshacer errores (solo socios, todo con motivo y registro) ---------- */
+  var CLI = { q: '', n: 40, r: null, t: 0 }, FICHA = null, MOTIVO = null;
+
+  // pide el motivo (y la cantidad si hace falta) antes de deshacer algo
 
   /* Sala de Juegos: only in game hours, only inside the local (QR of the day), and ALL fichas are used at once */
 
@@ -4077,6 +4084,9 @@ var M77LOGO = {
       toast('+' + r.sumados + ' sello' + (r.sumados > 1 ? 's' : '') + ' para ' + esc(primer(r.cliente.name)) + '. Ahora tiene ' + r.cliente.stamps + '.');
     });
   }
+
+  // juegos en Ajustes: se pueden agregar y eliminar (los cambios se guardan con «Guardar»)
+  var GED = [];
 
   /* ====================== Ideas de La Herencia (6-dic-2026) ====================== */
 
@@ -4179,7 +4189,7 @@ var M77LOGO = {
       }).join('') + (al.length > 8 ? '<p class="tdok">Y ' + (al.length - 8) + ' alertas más.</p>' : '') + '</div>' : '');
   }
   function todayGo(k) {
-    var s = sec('panel'), secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm)', s);
+    var s = sec('panel'), secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm):not(.clis)', s);
     var tgt = { photos: secs[0], gcs: $('.gcards', s), proofs: $('.proofs', s), claims: $('.claims', s), alerts: $('.today .alr', s) }[k];
     if (tgt && (APP === 'admin' || APP === 'personal')) { var tk = tabDe(tgt.closest('.wrap > *') || tgt, secs); if (tk && tk !== LOC.ptab) return goTab(tk, function () { todayGo(k); }); }
     if (tgt) window.scrollTo({ top: tgt.getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' });
@@ -4292,6 +4302,16 @@ var M77LOGO = {
     if (act === 'log-all') return openLogAll();
     if (act === 'live-now') { liveBar(''); if (document.activeElement) document.activeElement.blur(); closeOv(); return refresh(); }
 
+    if (act === 'game-add') {  GED.push({ id: 0, name: '', how: '', prize: '', prizeMinor: '', adult: false, on: true });  var gl = $('#c-gn' + (GED.length - 1)); if (gl) gl.focus(); return; }
+    if (act === 'game-del') {  var gi = +t.getAttribute('data-i'), gn = GED[gi].name || 'este juego'; GED.splice(gi, 1);  return toast('Quitaste ' + gn + '. Toca «Guardar» para confirmar.'); }
+
+    if (act === 'cli-more') { CLI.n += 40;  }
+
+    if (act === 'fi-code') { var fm = t.getAttribute('data-m');  }
+
+    if (act === 'mo-go') return MOTIVO && MOTIVO();
+    if (act === 'staff-del') { var sdw = S.waiters.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0]; if (!sdw) return; $('#sd-zone').innerHTML = '<p class="t" style="margin-top:10px"><b>¿Eliminar a ' + esc(sdw.name) + '?</b> Ya no podrá entrar. Lo que hizo queda en el registro con su nombre.</p>' + errBox('sd-err') + '<div class="btn" data-act="staff-del-go" data-id="' + esc(sdw.id) + '" role="button" tabindex="0" style="background:#B4472C">Sí, eliminar</div>'; return; }
+    if (act === 'staff-del-go') { var sdn = (S.waiters.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0] || {}).name || '';  }
     if (act === 'staff-pin-go') { var spe = $('#sp-err');  }
     
     if (act === 'bio-on') return bioOn(t.getAttribute('data-k'));
@@ -4310,7 +4330,7 @@ var M77LOGO = {
       if (t.matches('.sell .btn')) return cajaGo();
       if (t.classList.contains('ok') || t.classList.contains('no')) {
         var row = t.closest('.pa'), okp = t.classList.contains('ok'); if (!row) return;
-        return callS('fotoRevisar', { id: row.getAttribute('data-id'), ok: okp }).then(function (r) { if (r.ok) { renderPanel(); toast(okp ? 'Foto aprobada. Ya aparece en Fotos del mes.' : 'Foto rechazada.'); } });
+        
       }
       if (t.classList.contains('tg')) {
         
