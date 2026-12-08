@@ -900,6 +900,40 @@ body.locked #stage{visibility:hidden}
 .cxrs i b{color:#C4603F}
 .cxrs i.hecho{background:#E8F3EE;border-color:#BFDCCD;color:#3E8E6E;cursor:default}
 
+/* ===== apps más sencillas (dic 8) ===== */
+.hd .rb.salir{width:auto;height:36px;padding:0 16px;border-radius:18px;font:700 13px/36px 'DM Sans';color:#FFF0D8;display:flex;align-items:center}
+.dobx .dbr{display:flex;align-items:center;gap:12px}
+.dobx .dbr .t{flex:1;min-width:0}
+.dobx .dbr b{display:block;font:700 15px 'DM Sans';color:#072E43}
+.dobx .dbr em{display:block;font:500 12px/1.35 'DM Sans';color:#6A7C86;font-style:normal;margin-top:2px}
+.dobx.on{background:linear-gradient(180deg,#FFF6E6,#FCE3D2)}
+.dsw{flex:none;width:52px;height:30px;border-radius:15px;background:#D9D2C4;position:relative;cursor:pointer;transition:background .2s}
+.dsw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(7,46,67,.25);transition:left .2s}
+.dsw.on{background:#DC795A}
+.dsw.on i{left:25px}
+.rtli{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(7,46,67,.07);font:500 13px/1.35 'DM Sans'}
+.rtli:first-of-type{border-top:0}
+.rtli b{font-weight:700;color:#072E43;flex:1;min-width:0}
+.rtli em{font-style:normal;color:#6A7C86;text-align:right;max-width:60%}
+.rtli.off b{opacity:.55}
+.reglx .pushb{margin-top:10px}
+.ctools .pushb{margin:4px 0 10px}
+body.sintabs .adtabs{display:none}
+.hlinks.hruta{grid-template-columns:1fr}
+.hlinks.hruta div{justify-content:flex-start;padding:14px 16px;font-size:14px}
+.hlinks.hruta div span{flex:1}
+.mc .rline{display:flex;align-items:center;gap:6px;margin:8px 0 0;font:500 11.5px/1.35 'DM Sans';color:#B7CAD4}
+.mc .rline b{color:#FFD9C4;font-weight:700}
+.mc .rline svg{flex:none}
+#s-fotos .fin{margin-top:16px}
+.fsh{display:flex;margin:26px 2px 12px}
+.fsh h3{font:600 21px 'Josefin Sans';color:#072E43}
+.finv{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer}
+.finv .t{flex:1;min-width:0}
+.finv b{display:block;font:700 15px 'DM Sans';color:#072E43}
+.finv span{display:block;font:500 12px/1.35 'DM Sans';color:#6A7C86;margin-top:3px}
+.finv em{font-style:normal;flex:none;padding:10px 16px;border-radius:14px;background:#2E9E6A;color:#fff;font:700 13px 'DM Sans'}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -3660,7 +3694,7 @@ var M77LOGO = {
     var s = sec(r), tab = s.getAttribute('data-tab');
     var dock = $('#dock');
     dock.className = r === 'panel' ? 'admin' : (tab ? 'user' : 'none');
-    var active = tab === 'marea' ? 'inicio' : tab;
+    var active = tab === 'marea' ? 'inicio' : tab === 'invitar' ? 'fotos' : tab;
     $$('#tabs .tab').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-go') === active); });
     closeOv();
     render(r);
@@ -3883,8 +3917,9 @@ var M77LOGO = {
     var wb = $('.whob', s);
     if (!wb) { $('.kp', s).insertAdjacentHTML('beforebegin', '<div class="whob"></div>'); wb = $('.whob', s); }
     var hw = $('.hd .who b', s); if (hw) hw.textContent = who() + ' · ' + (socio() ? 'Socio' : 'Mesero');
-    wb.innerHTML = 'Entraste como <b>' + esc(who()) + '</b> · ' + (socio() ? 'Socio' : 'Mesero') + '<span data-act="logout" role="button" tabindex="0">Cambiar</span>';
-    var pi = $('.pinst', s); if (!pi && !installed() && APP !== 'demo') { wb.insertAdjacentHTML('afterend', '<div class="pinst">' + hinstHtml() + '</div>'); }
+    // app simple: el nombre ya está arriba; «Salir» vive en el botón de la cabecera. Instalar se ofrece al entrar, no en cada pantalla
+    wb.innerHTML = ''; wb.hidden = APP === 'admin' || APP === 'personal';
+    if (!wb.hidden) wb.innerHTML = 'Entraste como <b>' + esc(who()) + '</b> · ' + (socio() ? 'Socio' : 'Mesero') + '<span data-act="logout" role="button" tabindex="0">Cambiar</span>';
     var secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm):not(.clis)', s);
     // fotos por aprobar
     var ph = secs[0];
@@ -3897,12 +3932,15 @@ var M77LOGO = {
     // a waiter only sees what a waiter can do; socio-only blocks are hidden, not just blocked
     var so = socio();
     [$('.dishes', s), $('.stadm', s), $('.proofs', s), $('.concurso', s), secs[1]].forEach(function (x) { if (x) x.hidden = !so; });
+    var pfb = $('.proofs', s); if (pfb && !(S.proofs || []).length) pfb.hidden = true; // app simple: solo con algo por revisar
     // app simple: lo apagado en «Más opciones para los clientes» tampoco ocupa lugar en el panel
     if (!X('fotoMes')) { var cz = $('.concurso', s); if (cz) cz.hidden = true; }
-    if (ph) ph.hidden = !X('fotoMes') && !S.photos.length;
+    if (ph) ph.hidden = !S.photos.length;
     if (!X('album')) { var sa = $('.stadm', s); if (sa) sa.hidden = true; }
      
-    var gear = $('.rb', s); if (gear) gear.hidden = !so;
+    var gear = $('.rb', s);
+    if (gear && (APP === 'admin' || APP === 'personal')) { gear.hidden = false; gear.className = 'rb navy salir'; gear.setAttribute('aria-label', 'Salir'); gear.innerHTML = 'Salir'; }
+    else if (gear) gear.hidden = !so;
     // registro
     var lg = secs[2];
     $$('.lg', lg).forEach(function (x) { x.remove(); });
@@ -3921,20 +3959,20 @@ var M77LOGO = {
     juegos: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/>'
   };
   // app simple: meseros 2 pestañas (Caja, Juegos); administrador 4 (Hoy, Caja, Clientes, Ajustes)
-  var TABS = [['caja', 'Caja'], ['juegos', 'Juegos']];
+  var TABS = [['caja', 'Caja']];
   // en Ajustes, lo que casi no se toca queda dentro de «Más opciones»
-  function esMas(x, secs) { var c = x.classList; return c.contains('stadm') || c.contains('ctrl') || c.contains('costs') || c.contains('bkp') || x === secs[2]; }
+  function esMas(x, secs) { var c = x.classList; return c.contains('stadm') || c.contains('ctrl') || c.contains('costs') || c.contains('bkp') || c.contains('facsim') || c.contains('facx') || c.contains('advids') || x === secs[2]; }
   function tabDe(x, secs) {
     var c = x.classList, P = APP === 'personal';
     if (c.contains('hd') || c.contains('pinst')) return '';
     if (c.contains('whob')) return P ? 'caja' : 'hoy';
-    if (c.contains('sell') || c.contains('gcards') || c.contains('facsim')) return 'caja';
+    if (c.contains('sell') || c.contains('gcards')) return 'caja';
     if (c.contains('dobx')) return 'hoy';
     if (c.contains('rankx')) return 'clientes';
-    if (c.contains('sala') || c.contains('wins')) return P ? 'juegos' : 'caja';
+    if (c.contains('sala') || c.contains('wins')) return 'caja';
     if (P) return 'nada';
     if (c.contains('today') || c.contains('kp') || c.contains('claims') || c.contains('proofs') || x === secs[0]) return 'hoy';
-    if (c.contains('clis') || c.contains('concurso') || c.contains('advids')) return 'clientes';
+    if (c.contains('clis') || c.contains('concurso')) return 'clientes';
     return 'ajustes';
   }
   function panelTabs(s, secs) {
@@ -3944,11 +3982,11 @@ var M77LOGO = {
       bar.setAttribute('data-app', APP);
       bar.innerHTML = TABS.map(function (t) { return '<div data-tab="' + t[0] + '" role="button" tabindex="0">' + line(TAB_IC[t[0]], 'currentColor', 22, 1.9) + t[1] + '</div>'; }).join('');
     }
-    if (bar) $$('div', bar).forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-tab') === cur); });
+    if (bar) { $$('div', bar).forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-tab') === cur); }); bar.hidden = TABS.length < 2; document.body.classList.toggle('sintabs', TABS.length < 2); }
     var wrap = $('.wrap', s), n = {};
     var mas = $('.masop', s);
     ;
-    if (mas) mas.innerHTML = '<span>' + (LOC.masOp ? 'Ocultar más opciones' : 'Más opciones') + '</span><em>Copias, costos, control de premios, registro de cambios' + (X('album') ? ', sellos del álbum' : '') + '</em>';
+    if (mas) mas.innerHTML = '<span>' + (LOC.masOp ? 'Ocultar más opciones' : 'Más opciones') + '</span><em>Simulador y programa de facturación, copias, costos, control de premios, videos, registro de cambios' + (X('album') ? ', sellos del álbum' : '') + '</em>';
     $$('.wrap > *', s).forEach(function (x) {
       var k = tabDe(x, secs), fuera = !!k && k !== cur;
       if (!fuera && APP === 'admin' && k === 'ajustes' && esMas(x, secs) && !LOC.masOp) fuera = true;
@@ -3986,6 +4024,7 @@ var M77LOGO = {
       '</div><div class="btn" data-act="inv-open" role="button" tabindex="0" style="height:40px;padding:0 14px;font-size:13px">+ Sello</div>';
   }
   /* ---------- retos en caja: el mesero confirma que el cliente cumplió ---------- */
+  
   function retoAsk(id) {
     var c = S.found, r = c && (c.retos || []).filter(function (x) { return x.id === id; })[0]; if (!r) return;
     var txt = '+' + r.n + ' ' + (r.p === 's' ? (r.n === 1 ? 'sello' : 'sellos') : (r.n === 1 ? 'ficha' : 'fichas'));
@@ -4003,9 +4042,9 @@ var M77LOGO = {
     if (!t) return toast('Escribe el celular del cliente o el código que te muestra.');
     if (/^\d{9,12}$/.test(t)) return callS('buscarCliente', { celular: t }).then(function (r) { if (!r.ok) return; S.found = r.cliente; renderFound(sec('panel')); });
     var u = t.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (/^GC/.test(u)) { $('#gc-code') && ($('#gc-code').value = u); return gcFind(u); }
+    if (/^GC/.test(u)) return gcFind(u);
     if (u.length === 8) return prizeConfirm(u.slice(0, 4) + '-' + u.slice(4));
-    if (u.length === 6) { var tc = $('#turn-code'); if (tc) { tc.value = u; tc.scrollIntoView({ block: 'center' }); } return toast('Es un código de fichas: elige abajo si juega ya o a una hora.'); }
+    if (u.length === 6) return fichasAsk(u);
     toast('No reconozco ese dato. Escribe el celular (10 números) o el código del cliente.');
   }
   function prizeConfirm(code) {
@@ -4089,9 +4128,10 @@ var M77LOGO = {
   function renderSala(s) {
     var box = $('.sala', s), m = S.cfg.playMode, open = playOpen(), so = socio();
     if (!box) { $('.kp', s).insertAdjacentHTML('afterend', '<div class="c sec sala"></div>'); box = $('.sala', s); }
-    var d = new Date(), next = ('0' + (d.getHours() + 1) % 24).slice(-2) + ':00';
+    // app simple: el código de fichas se escribe en la caja de arriba (una sola caja para todo).
+    // Meseros: con la Sala cerrada y sin turnos, esta tarjeta no ocupa lugar
+    box.hidden = !so && !open && !S.turns.length;
     box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Sala de Juegos (con fichas)</div><span class="chip c2" style="pointer-events:none;background:' + (open ? '#3E8E6E' : '#B4553A') + '">' + (open ? 'ABIERTA' : 'CERRADA') + '</span></div>' +
-      (!so && APP === 'personal' ? '<div style="margin-top:8px">' + pushBox() + '</div>' : '') +
       (so ? '<div class="osw" style="margin-top:8px">' + [['on', 'Abrir ya'], ['off', 'Cerrar ya'], ['auto', 'Por horario']].map(function (x) { return '<div data-act="sala-mode" data-v="' + x[0] + '" role="button" tabindex="0" style="cursor:pointer" class="' + (m === x[0] ? 'on' : '') + '">' + x[1] + '</div>'; }).join('') + '</div>' : '') +
       '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:8px 2px 0">' + (m === 'auto' ? 'Abierta ' + playTxt().toLowerCase() + '.' + (so ? ' Cámbialo en Ajustes.' : '') : m === 'on' ? 'Abierta hasta que un socio la cierre.' : 'Cerrada para todos. Los turnos que ya empezaron terminan normal; los demás quedan en pausa.') + '</p>' +
       S.turns.map(function (t) {
@@ -4100,10 +4140,15 @@ var M77LOGO = {
           (t.ready ? (m === 'off' && !t.used && !t.vid ? '<p class="capl" style="color:#B4553A;font-weight:600">Sala cerrada: este turno está en pausa y todavía no empieza.</p>' : turnPanel(t)) : '') +
           '<p class="tnow"><span data-act="turn-end" data-tid="' + esc(t.id) + '" role="button" tabindex="0" style="margin:0">Terminar turno</span></p></div>';
       }).join('') +
-      '<div class="turn"><div class="lab2">CANJEAR CÓDIGO DE FICHAS</div>' +
-      '<input class="field" id="turn-code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Código del cliente" style="margin-top:8px;text-transform:uppercase;letter-spacing:3px;font-weight:700">' +
-      (open ? '<div class="btn" data-act="turn-now" role="button" tabindex="0" style="margin-top:10px">Canjear y jugar ya</div><p class="tnow" style="margin:8px 2px 4px">O si prefiere jugar más tarde:</p>' : '<p class="capl" style="color:#B4553A;font-weight:600;margin:10px 2px 4px">La Sala está cerrada: solo puedes canjear el código para otra hora.</p>') +
-      '<div class="row3 prog"><label class="tnow" for="turn-at" style="margin:0;align-self:center">Para las</label><input class="field" id="turn-at" type="time" value="' + next + '" aria-label="Hora del turno"><div class="btn ghost2" data-act="turn-at" role="button" tabindex="0">Canjear y programar</div></div></div>';
+      (S.turns.length ? '' : '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:6px 2px 0">Para canjear fichas, escribe el código del cliente en la caja de arriba.</p>');
+  }
+  /* código de fichas escrito en la caja: se elige si juega ya o a una hora */
+  function fichasAsk(code) {
+    var open = playOpen(), d = new Date(), next = ('0' + (d.getHours() + 1) % 24).slice(-2) + ':00';
+    sheet('ov-qr', '<div class="cfg"><h2>Código de fichas</h2><p class="t">Código <b style="letter-spacing:2px">' + esc(code) + '</b>. Al canjearlo, sus fichas se convierten en oportunidades de juego.</p>' +
+      '<input type="hidden" id="turn-code" value="' + esc(code) + '">' +
+      (open ? '<div class="btn" data-act="turn-now" role="button" tabindex="0">Canjear y jugar ya</div><p class="tnow" style="margin:10px 2px 4px">O si prefiere jugar más tarde:</p>' : '<p class="capl" style="color:#B4553A;font-weight:600;margin:10px 2px 4px">La Sala de Juegos está cerrada: elige a qué hora juega.</p>') +
+      '<div class="row3 prog"><label class="tnow" for="turn-at" style="margin:0;align-self:center">Para las</label><input class="field" id="turn-at" type="time" value="' + next + '" aria-label="Hora del turno"><div class="btn' + (open ? ' ghost2' : '') + '" data-act="turn-at" role="button" tabindex="0" style="margin:0">Canjear y programar</div></div>' + CLOSE('Cancelar') + '</div>');
   }
   function giveTurn(at) {
     var typed = (($('#turn-code') || {}).value || '').trim().toUpperCase();
@@ -4111,7 +4156,7 @@ var M77LOGO = {
     if (at !== 'now' && !/^\d{2}:\d{2}$/.test(at)) return toast('Elige la hora del turno.');
     callS('turnoDar', { codigo: typed, at: at }).then(function (r) {
       if (!r.ok) return;
-      renderPanel(); toast('Código canjeado: ' + r.n + ' oportunidades. ' + (at === 'now' ? 'Entrégale el juego a ' + esc(r.who) + '.' : 'Turno de ' + esc(r.who) + ' a las ' + esc(r.at) + '.'));
+      closeOv(); var q = $('#cx-q'); if (q) q.value = ''; renderPanel(); toast('Código canjeado: ' + r.n + ' oportunidades. ' + (at === 'now' ? 'Entrégale el juego a ' + esc(r.who) + '.' : 'Turno de ' + esc(r.who) + ' a las ' + esc(r.at) + '.'));
     });
   }
   // while the client plays, staff count each chance and record any prize won
@@ -4178,6 +4223,7 @@ var M77LOGO = {
   function renderWins(s) {
     var box = $('.wins', s), w = (S.wins || []).filter(function (x) { return !x.off; });
     if (!box) { $('.sala', s).insertAdjacentHTML('afterend', '<div class="c sec wins"></div>'); box = $('.wins', s); }
+    box.hidden = !w.length; // app simple: solo aparece cuando hay premios que entregar o descontar
     var tot = {}; w.forEach(function (x) { tot[x.t] = (tot[x.t] || 0) + 1; });
     var sum = Object.keys(tot).map(function (k) { return '<b>' + tot[k] + '</b> ' + esc(k); }).join(' · ');
     box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Premios de juegos por descontar</div><span class="chip c2" style="pointer-events:none">' + w.length + '</span></div>' +
@@ -4190,13 +4236,13 @@ var M77LOGO = {
     var box = $('.gcards', s), P = S.pgcs.filter(function (g) { return g.st === 'pend'; }), A = S.pgcs.filter(function (g) { return g.st === 'ok' && g.bal > 0; });
     if (!box) { $('.wins', s).insertAdjacentHTML('afterend', '<div class="c sec gcards"></div>'); box = $('.gcards', s); }
     var tot = A.reduce(function (a, g) { return a + g.bal; }, 0);
-    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Tarjetas de regalo</div><span class="chip c2" style="pointer-events:none">' + P.length + '</span></div>' +
+    box.hidden = !P.length; // app simple: el código GC se escribe en la caja de arriba; esta tarjeta sale solo con pedidos por cobrar
+    box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Tarjetas de regalo por cobrar</div><span class="chip c2" style="pointer-events:none">' + P.length + '</span></div>' +
       '<p style="font:500 11.5px/1.4 DM Sans;color:#6A7C86;margin:0 0 6px">El código se crea solo cuando confirmas el pago. Transferencias: solo un socio, después de ver el dinero en la cuenta.</p>' +
       (P.length ? P.map(function (g) {
         return '<div class="gq"><div class="t"><b>$' + g.amt + '</b> para ' + esc(g.to) + ' · de ' + esc(g.by) + '<em>' + (g.pay === 'tr' ? 'Transferencia' : 'Efectivo en caja') + ' · pedido ' + g.id + '</em></div><span class="sbt n" data-act="gc-no" data-id="' + g.id + '" role="button" tabindex="0" aria-label="Anular">' + line(P_X, '#DC795A', 16, 2.6) + '</span>' + (g.pay === 'tr' && !socio() ? '<span class="gwait">Un socio confirma la transferencia</span>' : '<span class="gv on" data-act="gc-ok" data-id="' + g.id + '" role="button" tabindex="0">Pago recibido</span>') + '</div>';
       }).join('') : '<p style="font:500 13px DM Sans;color:#6A7C86;padding:4px 0">No hay pedidos esperando pago.</p>') +
-      '<div class="gfind"><input class="field" id="gc-code" placeholder="Código GC-…" maxlength="12" autocomplete="off" aria-label="Código de la tarjeta"><span class="gv on" data-act="gc-find" role="button" tabindex="0">Cobrar</span></div>' +
-      '<p style="font:600 11.5px DM Sans;color:#6A7C86;margin-top:8px">' + A.length + ' tarjeta' + (A.length === 1 ? '' : 's') + ' con saldo · ' + money(tot) + ' por consumir</p>';
+      '<p style="font:600 11.5px DM Sans;color:#6A7C86;margin-top:8px">Para cobrar una tarjeta, escribe su código GC en la caja de arriba. ' + A.length + ' con saldo · ' + money(tot) + ' por consumir.</p>';
   }
   function gcById(id) { return S.pgcs.filter(function (g) { return g.id === id; })[0]; }
   function gcOk(id) {
@@ -4209,7 +4255,7 @@ var M77LOGO = {
   }
   function gcFind(code) {
     var c = code || ($('#gc-code') || {}).value || '';
-    if (!c.trim()) return toast('Escribe el código de la tarjeta.');
+    if (!c.trim()) return toast('Escribe el código de la tarjeta en la caja de arriba.');
     callS('regaloBuscar', { codigo: c }).then(function (r) {
       if (!r.ok) return;
       var g = r.tarjeta;
@@ -4232,7 +4278,7 @@ var M77LOGO = {
       er.textContent = r.error; er.hidden = false; return true;
     } }).then(function (r) {
       if (!r.ok) return;
-      closeOv(); var q = $('#gc-code'); if (q) q.value = ''; renderPanel();
+      closeOv(); var q = $('#cx-q'); if (q) q.value = ''; renderPanel();
       toast('Descontado $' + r.desc.toFixed(2) + '.' + (r.paga > 0 ? ' El cliente paga $' + r.paga.toFixed(2) + '.' : '') + (r.saldo > 0 ? ' Queda saldo de $' + r.saldo.toFixed(2) + '.' : ' Tarjeta usada completa.'));
     });
   }
@@ -4248,13 +4294,13 @@ var M77LOGO = {
     if (!pushOk() || PUSH.checked) return; PUSH.checked = 1;
     navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }).then(function (sb) { PUSH.st = sb && Notification.permission === 'granted' ? 'on' : ''; if (PUSH.st) callS('avisoActivar', { endpoint: sb.endpoint }, { quiet: true }); var b = $('.pushb'); if (b) b.outerHTML = pushBox(); }).catch(function () { });
   }
-  function pushBox() {
+  function pushBox(full) {
     if (!S.vapid) return '';
     setTimeout(pushCheck, 0);
+    if (PUSH.st === 'on' && !full) return '';
     if (PUSH.st === 'on') return '<div class="pushb on">' + line(P_CHECK, '#3E8E6E', 15, 3) + 'Avisos activos en este celular</div>';
-    if (iosNoApp()) return '<div class="pushb">En iPhone, primero instala la app (Compartir → Agregar a inicio) y ábrela desde el ícono para activar los avisos.</div>';
-    if (!pushOk()) return '<div class="pushb">Este navegador no permite avisos. Abre la app en Chrome o instálala en tu celular.</div>';
-    if (Notification.permission === 'denied') return '<div class="pushb">Bloqueaste las notificaciones. Actívalas en los ajustes del navegador para esta app.</div>';
+    // app simple: solo se muestra cuando se puede hacer algo; lo demás no ocupa lugar
+    if (iosNoApp() || !pushOk() || Notification.permission === 'denied') return '';
     return '<div class="pushb act" data-act="push-on" role="button" tabindex="0">' + line('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', '#fff', 16, 2.2) + 'Activar avisos en este celular</div>';
   }
   function pushOn() {
@@ -4410,7 +4456,7 @@ var M77LOGO = {
   function renderCtools(s) {
     var sl = $('.sell', s), box = $('.ctools', s); if (!sl) return;
     if (!box) { sl.insertAdjacentHTML('beforeend', '<div class="ctools"></div>'); box = $('.ctools', s); }
-    box.innerHTML = '<p class="cxhint">Escribe el <b>celular</b> del cliente para sumar su sello, o el <b>código</b> de su premio o de sus fichas.</p><span data-act="ra-open" role="button" tabindex="0">+ Registrar cliente</span><span data-act="prueba" role="button" tabindex="0">Practicar (cliente de prueba)</span>' + (socio() ? '<span data-act="qs-open" role="button" tabindex="0">Quitar un sello</span>' : '');
+    box.innerHTML = '<p class="cxhint">Escribe el <b>celular</b> del cliente para sumar su sello, o <b>cualquier código</b> que te muestre: premio, fichas o tarjeta de regalo.</p>' + (pushBox()) + '<span data-act="ra-open" role="button" tabindex="0">+ Registrar cliente</span><span data-act="prueba" role="button" tabindex="0">Practicar (cliente de prueba)</span>' + (socio() ? '<span data-act="qs-open" role="button" tabindex="0">Quitar un sello</span>' : '');
   }
   function openAsistido() {
     sheet('ov-qr', '<div class="cfg"><h2>Registrar cliente</h2><p class="t">Para quien no puede usar el celular ahora. Luego entra a la app con «Ya tengo cuenta» y su número.</p>' +
@@ -4519,6 +4565,9 @@ var M77LOGO = {
     if (act === 'reto-ask') return retoAsk(t.getAttribute('data-id'));
     if (act === 'reto-go') return retoGo(t.getAttribute('data-id'));
 
+    if (act === 'ret-edit') { S.retOpen = 1; S.retEd = null; S.rkEd = null; S.retForce = 1; return renderPanel(); }
+    if (act === 'ret-cancel') { S.retOpen = 0; S.retEd = null; S.rkEd = null; return renderPanel(); }
+    
     if (act === 'ret-add') { var ra; if (ra.length >= 6) return toast('Máximo 6 retos.'); ra.push({ t: '', how: '', n: 1, p: 'f', on: true }); S.retForce = 1; return renderPanel(); }
     if (act === 'ret-del') { var rd; rd.splice(+t.getAttribute('data-i'), 1); S.retForce = 1; return renderPanel(); }
     if (act === 'log-all') return openLogAll();
