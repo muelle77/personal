@@ -934,6 +934,17 @@ body.sintabs .adtabs{display:none}
 .finv span{display:block;font:500 12px/1.35 'DM Sans';color:#6A7C86;margin-top:3px}
 .finv em{font-style:normal;flex:none;padding:10px 16px;border-radius:14px;background:#2E9E6A;color:#fff;font:700 13px 'DM Sans'}
 
+/* «Lo de hoy»: solo 3 alertas y botón para ver todas */
+.today .alv{display:block;margin:10px auto 2px;padding:11px 18px;border-radius:999px;background:#fff;border:1.5px solid #E7DCC8;color:#0B2E43;font-weight:700;font-size:14px;text-align:center;cursor:pointer;width:max-content;max-width:100%}
+
+/* premio solo con código */
+.pzt{background:#FFF8EE;border:1.5px dashed #E0B48F;border-radius:20px;padding:16px 14px;margin:14px 0 6px;text-align:center}
+.pzt small{display:block;font:600 12px 'DM Sans';color:#6A7C86;letter-spacing:.4px;text-transform:uppercase}
+.pzt b{display:block;font:700 34px 'DM Sans';letter-spacing:3px;color:#072E43;margin:6px 0 4px;user-select:all;-webkit-user-select:all}
+.pzt b.dish{font-size:20px;letter-spacing:0}
+.pzt span{display:block;font-size:13px;color:#B4553A;font-weight:600}
+.pzb{display:flex;gap:10px;margin:12px 0 4px}.pzb .btn{flex:1;margin:0}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -3638,27 +3649,31 @@ var M77LOGO = {
   function liveCheck(force) {
     if (document.hidden) return;
     if ((APP === 'personal' || APP === 'admin') && !S.admin) return;
-    // cada cliente pregunta solo por lo suyo (respuesta corta, sin hacer fila en el servidor): cada 6 s, cada 3 s mientras muestra su QR o un código en caja
-    var staffApp = APP === 'personal' || APP === 'admin', qrOpen = !!$('#ov-qr:not([hidden]) .qrbox, #ov-qr:not([hidden]) .code');
-    if (!staffApp && !force && !qrOpen && Date.now() - LIVE.at < 5500) return;
+    // cada cliente pregunta solo por lo suyo (respuesta corta, sin hacer fila en el servidor): cada 4 s, cada 2 s mientras muestra un código en caja; el personal cada 3 s
+    var staffApp = APP === 'personal' || APP === 'admin', qrOpen = !!$('#ov-qr:not([hidden]) .qrbox, #ov-qr:not([hidden]) .code, #ov-qr:not([hidden]) .pzt');
+    if (!force && Date.now() - LIVE.at < (staffApp ? 2800 : qrOpen ? 1800 : 3800)) return;
     if (LIVE.busy && Date.now() - LIVE.busy < 20000) return; LIVE.busy = Date.now();
-    req('cambios', staffApp ? {} : { c: S.cid || '' }, { quiet: true, again: true, bg: true }).then(function (r) {
+    // con la versión que ya tenemos: si cambió, el servidor manda los datos nuevos en la misma respuesta
+    var antes = staffApp ? null : snapMe(), dd = staffApp ? { s: LOC.s } : { c: S.cid || '', t: LOC.t };
+    if (LIVE.v !== null && !force) dd.v = LIVE.v;
+    req('cambios', dd, { quiet: true, again: true, bg: true }).then(function (r) {
       LIVE.busy = 0;
-      if (!r || !r.ok) { if (r && r.red && ++LIVE.fails >= 2) liveBar('off'); return; }
+      if (!r || !r.ok) { LIVE.at = Date.now(); if (r && r.red && ++LIVE.fails >= 2) liveBar('off'); return; }
       if (LIVE.fails >= 2) liveBar(''); LIVE.fails = 0; LIVE.at = Date.now();
       var changed = LIVE.v !== null && r.v !== LIVE.v, first = LIVE.v === null;
       LIVE.v = r.v;
+      if (r.me || r.staff) return liveRefresh(true, antes);
       if (!changed && !force && Date.now() - LIVE.full < 60000) return;
       if (first && !force) { LIVE.full = Date.now(); return; }
       liveRefresh();
     });
   }
-  function liveRefresh() {
+  function liveRefresh(pre, antes0) {
     LIVE.full = Date.now();
     var ov = $('.ov:not([hidden])'), typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if (!ov && !typing) { liveBar(''); return refresh(); }
-    var antes = snapMe(), qr = ov && ov.id === 'ov-qr' && $('.qrbox', ov) && APP !== 'personal' && APP !== 'admin';
-    var p = callS('panel', {}, { quiet: true, again: true });
+    if (!ov && !typing) { liveBar(''); if (!pre) return refresh(); return render('panel'); }
+    var antes = antes0 || snapMe(), qr = ov && ov.id === 'ov-qr' && $('.qrbox, .pzt', ov) && APP !== 'personal' && APP !== 'admin';
+    var p = pre ? Promise.resolve({}) : callS('panel', {}, { quiet: true, again: true });
     p.then(function () {
       if (qr) {
         var d = snapMe(), msg = '';
@@ -3674,7 +3689,7 @@ var M77LOGO = {
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { refresh(); liveCheck(); } });
   window.addEventListener('online', function () { liveCheck(true); });
   window.addEventListener('offline', function () { liveBar('off'); });
-  setInterval(liveCheck, 3000);
+  setInterval(liveCheck, 1000);
   setTimeout(liveCheck, 300);
   /* app simple: lo que un socio prende en Ajustes › Más opciones (sin dato del servidor = todo prendido) */
   function X(k) { return !S.cfg || !S.cfg.extras || !!S.cfg.extras[k]; }
@@ -3742,7 +3757,41 @@ var M77LOGO = {
 
   // sheet with the photos of a level's prize dishes; pick=true lets the client choose one to redeem
 
-  // the client's prize voucher: single use, shown as a code + QR the cashier types or scans
+  // the client's prize voucher: ONLY a code (no QR). The client can copy it or save it as an image; it also stays in Inicio until it expires
+  
+  function pzCopy() {
+    var p = S.pzCur; if (!p) return;
+    var ok = function () { toast('Código ' + p.code + ' copiado.'); }, no = function () { toast('Tu código es ' + p.code + '. Anótalo o toma una captura.'); };
+    try { if (navigator.clipboard) return navigator.clipboard.writeText(p.code).then(ok, no); } catch (e) { }
+    no();
+  }
+  // a 1080x1350 picture of the voucher to keep in the phone gallery
+  function pzSave() {
+    var p = S.pzCur; if (!p) return;
+    var cv = document.createElement('canvas'), W = 1080, H = 1350; cv.width = W; cv.height = H;
+    var g = cv.getContext('2d'), F = function (w, z) { return w + ' ' + z + 'px "DM Sans", Arial, sans-serif'; };
+    var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0B3A55'); gr.addColorStop(1, '#072E43'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.textAlign = 'center'; g.fillStyle = '#F6EBD9'; g.font = F('700', 64); g.fillText('MUELLE 77', W / 2, 170);
+    g.fillStyle = '#E58A5F'; g.font = F('700', 40); g.fillText('TU PREMIO', W / 2, 260);
+    g.fillStyle = '#fff'; g.font = F('700', 58);
+    var wds = String(p.dish || '').split(' '), ln = '', y = 360, lines = [];
+    wds.forEach(function (w) { var t = ln ? ln + ' ' + w : w; if (g.measureText(t).width > 900 && ln) { lines.push(ln); ln = w; } else ln = t; }); if (ln) lines.push(ln);
+    lines.slice(0, 3).forEach(function (l) { g.fillText(l, W / 2, y); y += 72; });
+    var by = 600; g.fillStyle = '#FFF8EE'; if (g.roundRect) { g.beginPath(); g.roundRect(110, by, W - 220, 330, 40); g.fill(); } else g.fillRect(110, by, W - 220, 330);
+    g.fillStyle = '#6A7C86'; g.font = F('600', 34); g.fillText('Código', W / 2, by + 80);
+    g.fillStyle = '#072E43'; g.font = F('700', 120); g.fillText(p.code, W / 2, by + 220);
+    g.fillStyle = '#B4553A'; g.font = F('600', 34); g.fillText('Un solo uso', W / 2, by + 290);
+    g.fillStyle = '#F6EBD9'; g.font = F('600', 40);
+    if (p.exp) g.fillText('Vale hasta el ' + fdate(p.exp), W / 2, 1060);
+    g.font = F('500', 32); g.fillStyle = '#B9CBD4'; g.fillText('Muéstralo en caja. No lo compartas.', W / 2, 1130);
+    cv.toBlob(function (b) {
+      if (!b) return toast('No se pudo crear la imagen. Toma una captura de pantalla.');
+      var name = 'premio-muelle77-' + p.code + '.png', file = window.File ? new File([b], name, { type: 'image/png' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: 'Mi premio del Muelle 77' }).catch(function () { });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast('Imagen guardada en tus descargas.');
+    }, 'image/png');
+  }
 
   /* ---------- Overlays ---------- */
   function closeOv() { $$('.ov').forEach(function (o) { o.hidden = true; }); }
@@ -4047,21 +4096,21 @@ var M77LOGO = {
     if (u.length === 6) return fichasAsk(u);
     toast('No reconozco ese dato. Escribe el celular (10 números) o el código del cliente.');
   }
+  // premio SOLO con el código: primero se busca (muestra qué premio es y de quién) y luego se confirma
   function prizeConfirm(code) {
-    var c = S.found;
-    sheet('ov-qr', '<div class="cfg"><h2>Entregar premio</h2><p class="t">' + (code ? 'Código <b>' + esc(code) + '</b>. ' : 'Pide al cliente el código de su app (nunca se lo pidas por mensaje). ') + 'Al confirmar, el código queda usado y no sirve otra vez. Con 3 códigos equivocados, sus canjes se bloquean hasta mañana.</p>' +
-      (code ? '' : '<label class="mini" for="pz-code" style="margin-top:12px;display:block">Código del premio</label><input class="field" id="pz-code" autocapitalize="characters" maxlength="9" placeholder="ABCD-1234">') +
-      (c ? '<p class="t" style="margin-top:8px">Cliente: <b>' + esc(c.name) + '</b> · ' + esc(fmtTel(c.tel)) + '</p>' : '<label class="mini" for="pz-cel" style="margin-top:12px;display:block">Celular del cliente</label><input class="field" id="pz-cel" inputmode="numeric" maxlength="10" placeholder="0900000000">') +
-      '<label class="mini" for="pz-fac" style="margin-top:12px;display:block">Número de factura</label><input class="field" id="pz-fac" inputmode="numeric" placeholder="001-001-000123">' +
-      '<div class="btn" data-act="prize-go" data-code="' + esc(code) + '" role="button" tabindex="0">Confirmar y entregar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
+    if (!code) return sheet('ov-qr', '<div class="cfg"><h2>Entregar premio</h2><p class="t">Escribe el código que el cliente te muestra en su app. No hace falta el celular ni la factura.</p>' +
+      '<label class="mini" for="pz-code" style="margin-top:12px;display:block">Código del premio</label><input class="field" id="pz-code" autocapitalize="characters" maxlength="9" placeholder="ABCD-1234">' +
+      '<div class="btn" data-act="prize-find" role="button" tabindex="0">Buscar premio</div>' + CLOSE('Cancelar') + '</div>');
+    callS('canjearPremio', { codigo: code, ver: true }).then(function (r) {
+      if (!r.ok) return;
+      var p = r.premio;
+      sheet('ov-qr', '<div class="cfg"><h2>Entregar premio</h2><div class="pzt"><small>' + esc(p.de || 'Nivel ' + p.lvl) + ' · ' + esc(p.who) + '</small><b class="dish">' + esc(p.dish) + '</b><span>Código ' + esc(p.code) + ' · vale hasta el ' + esc(p.vence) + '</span></div>' +
+        '<p class="t">Al confirmar, el código queda usado y no sirve otra vez.</p>' +
+        '<div class="btn" data-act="prize-go" data-code="' + esc(p.code) + '" role="button" tabindex="0">Confirmar y entregar</div>' + CLOSE('Cancelar') + '</div>');
+    });
   }
   function prizeGo(code) {
-    var cel = S.found ? S.found.tel : (($('#pz-cel') || {}).value || '').replace(/\D/g, '');
-    if (!code) code = ($('#pz-code') || {}).value || '';
-    callS('canjearPremio', { codigo: code, celular: cel, factura: ($('#pz-fac') || {}).value || '' }).then(function (r) {
-      if (!r.ok) { if (S.found) callS('buscarCliente', { celular: S.found.tel }, { quiet: true }).then(function (x) { if (x.ok) { S.found = x.cliente; renderFound(sec('panel')); } }); return; }
-      prizeDone(r);
-    });
+    callS('canjearPremio', { codigo: code }).then(function (r) { if (r.ok) prizeDone(r); });
   }
   function prizeDone(r) {
     {
@@ -4091,12 +4140,14 @@ var M77LOGO = {
   /* ---------- Fichas 77: se ganan con publicidad, se juegan en la app ---------- */
 
   var DAYN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
   // fichas last one calendar month: on the 1st the unspent ones expire
   // each batch of fichas expires 60 days after it was earned
 
    // the server drops expired fichas
-
+  function fdate(ms) { var d = new Date(ms); return d.getDate() + ' de ' + MES[d.getMonth()]; }
+  
   function hm(t) { var p = t.split(':'); return +p[0] * 60 + (+p[1] || 0); }
   // the admin can open/close the Sala de Juegos with one switch, or leave it on its schedule
   function playOpen() {
@@ -4442,9 +4493,9 @@ var M77LOGO = {
     box.hidden = false;
     box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Lo de hoy</div><span class="chip c2" style="pointer-events:none">' + tot + '</span></div>' +
       (it.length ? '<div class="tdl">' + it.map(function (x) { return '<span class="tdi" data-act="today-go" data-k="' + x[0] + '" role="button" tabindex="0"><b>' + T[x[0]] + '</b>' + x[1] + '</span>'; }).join('') + '</div>' : '<p class="tdok">' + line(P_CHECK, '#3E8E6E', 15, 3) + 'Todo al día: nada espera una decisión.</p>') +
-      (al.length ? '<div class="alr">' + al.slice(0, 8).map(function (a) {
+      (al.length ? '<div class="alr">' + al.slice(0, S.alTodas ? 40 : 3).map(function (a) {
         return '<div class="al"><div class="t"><b>' + esc(a.name) + '</b>' + esc(a.t) + '<em>' + esc(a.at) + '</em></div><div class="ac"><span data-act="al-ok" data-id="' + esc(a.id) + '" role="button" tabindex="0">' + (a.k === 'MUESTRA' ? 'Coincide' : 'Visto') + '</span>' + (a.fac ? '<span class="q" data-act="al-quitar" data-ref="' + esc(a.ref) + '" role="button" tabindex="0">Quitar sello</span>' : '') + '</div></div>';
-      }).join('') + (al.length > 8 ? '<p class="tdok">Y ' + (al.length - 8) + ' alertas más.</p>' : '') + '</div>' : '');
+      }).join('') + (al.length > 3 ? '<span class="alv" data-act="al-todas" role="button" tabindex="0">' + (S.alTodas ? 'Ver menos' : 'Ver todas las alertas (' + al.length + ')') + '</span>' : '') + '</div>' : '');
   }
   function todayGo(k) {
     var s = sec('panel'), secs = $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm):not(.clis)', s);
@@ -4487,12 +4538,12 @@ var M77LOGO = {
     var c = S.found, p = c && (c.prizes || []).filter(function (x) { return x.ref === ref; })[0]; if (!p) return;
     sheet('ov-qr', '<div class="cfg"><h2>Entregar sin código</h2><p class="t"><b>' + esc(p.dish) + '</b> para ' + esc(c.name) + '. Pídele su fecha de nacimiento (no se la digas tú). Tiene 3 intentos al día y los socios reciben un aviso.</p>' +
       '<label class="mini" for="nc-f">Fecha de nacimiento</label><input class="field" id="nc-f" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA">' +
-      '<label class="mini" for="nc-fac" style="margin-top:8px;display:block">Número de factura</label><input class="field" id="nc-fac" inputmode="numeric">' + errBox('nc-err') +
+      errBox('nc-err') +
       '<div class="btn" data-act="nc-go" data-ref="' + esc(ref) + '" role="button" tabindex="0">Confirmar y entregar</div><div class="btn ghost" data-act="close" role="button" tabindex="0">Cancelar</div></div>');
   }
   function sinCodigoGo(ref) {
     var nac = ($('#nc-f').value || '').replace(/[^\d]/g, ''); if (nac.length === 8) nac = nac.slice(0, 2) + '/' + nac.slice(2, 4) + '/' + nac.slice(4);
-    callS('canjeSinCodigo', { celular: S.found.tel, ref: ref, nacimiento: nac, factura: $('#nc-fac').value }, { err: showErr('nc-err') }).then(function (r) { if (!r.ok) return; prizeDone(r); });
+    callS('canjeSinCodigo', { celular: S.found.tel, ref: ref, nacimiento: nac }, { err: showErr('nc-err') }).then(function (r) { if (!r.ok) return; prizeDone(r); });
   }
 
   /* ---------- clicks ---------- */
@@ -4516,6 +4567,7 @@ var M77LOGO = {
     if (act === 'prueba-reset') return pruebaGo({ reiniciar: true });
     if (act === 'prueba-pz') return pruebaPremio();
 
+    if (act === 'al-todas') { S.alTodas = !S.alTodas; return renderToday(sec('panel')); }
     if (act === 'pz-ask') return prizeConfirm('');
     if (act === 'nc-open') return openSinCodigo(t.getAttribute('data-ref'));
     if (act === 'nc-go') return sinCodigoGo(t.getAttribute('data-ref'));
@@ -4542,6 +4594,8 @@ var M77LOGO = {
     if (act === 'gc-use') return gcUse(t.getAttribute('data-id'));
     if (act === 'gc-use-ok') return gcUse(t.getAttribute('data-id'), true);
     
+    if (act === 'pz-copy') return pzCopy();
+    if (act === 'pz-save') return pzSave();
     if (act === 'prize-show') { var pc = t.getAttribute('data-code');  }
     if (act === 'pick') { var pid = +t.getAttribute('data-id'); closeOv();  }
 
@@ -4559,6 +4613,7 @@ var M77LOGO = {
     if (act === 'win-give') return winGive(t.getAttribute('data-id'));
     if (act === 'win-close') return winClose();
     if (act === 'prize-go') return prizeGo(t.getAttribute('data-code'));
+    if (act === 'prize-find') { var pcv = (($('#pz-code') || {}).value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (pcv.length !== 8) return toast('El código del premio tiene 8 letras y números.'); return prizeConfirm(pcv.slice(0, 4) + '-' + pcv.slice(4)); }
     if (act === 'bday-give') return bdayGive();
     if (act === 'bday-go') return bdayGive(true);
     if (act === 'follow-give') return followGive();
