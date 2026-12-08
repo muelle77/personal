@@ -640,6 +640,27 @@ body.locked #stage{visibility:hidden}
 .gwait{font:600 11.5px/1.3 'DM Sans';color:#6A7C86;max-width:120px;text-align:right}
 .row3.prog{grid-template-columns:auto 1fr auto}
 .cxhint{flex-basis:100%;margin:0 0 2px;font:500 11.5px/1.4 'DM Sans';color:#B7CAD4}.cxhint b{color:#FFF0D8}
+/* app simple: ruta de premios en Sellos y Fotos en 3 pasos */
+.ladbox{margin-top:18px}.ladbox .lbh{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 2px}.ladbox .lbh b{font:600 19px 'Josefin Sans';color:#072E43}.ladbox .lbh u{font:700 12px 'DM Sans';color:#DC795A;cursor:pointer}
+.fsim{margin-top:14px}.fhero{padding:18px;background:linear-gradient(160deg,#0F4562,#072E43)!important;color:#FFF0D8;border:0!important}
+.fhero small{font:700 10.5px 'DM Sans';letter-spacing:1.6px;color:#F2A27E}.fhero b{display:block;font:600 24px/1.1 'Josefin Sans';margin-top:6px}
+.fhero .fgift{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.fhero .fgift span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:14px;background:rgba(255,255,255,.12);font:700 13px 'DM Sans'}
+.fhero em{display:block;font:500 12px 'DM Sans';font-style:normal;color:#B7CAD4;margin-top:10px}
+.fsteps{margin-top:12px;padding:6px 14px}.fp{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(200,170,120,.25)}.fp:first-child{border:0}
+.fp .nn{flex:none;width:28px;height:28px;border-radius:50%;background:#E9DCC4;color:#6A5A40;font:700 13px/28px 'DM Sans';text-align:center;display:flex;align-items:center;justify-content:center}
+.fp.on .nn{background:#072E43;color:#FFF0D8}.fp.ok .nn{background:#3E8E6E}
+.fp .tx b{display:block;font:700 14px/1.3 'DM Sans';color:#072E43}.fp .tx span{display:block;font:500 12.5px/1.4 'DM Sans';color:#6A7C86;margin-top:2px}
+.fp .flink{display:inline-block;margin-top:6px;font:700 12.5px 'DM Sans';color:#DC795A;text-decoration:underline}
+.fsim>.btn{margin-top:14px}.fdone{margin-top:14px;padding:16px;text-align:center}.fdone b{display:block;font:600 19px 'Josefin Sans';color:#3E8E6E}.fdone span{display:block;font:500 13px/1.45 'DM Sans';color:#6A7C86;margin-top:6px}.fdone .btn{margin-top:12px}
+/* simulador de facturas y conexión con facturación */
+.facsim .fsq{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.facsim .fsq .chip{cursor:pointer}
+.fcr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(200,170,120,.25)}.fcr:first-child{border:0}.fcr .t{flex:1;min-width:0}
+.fcr .t b{display:block;font:700 13px 'DM Sans';color:#072E43}.fcr .t em{display:block;font:500 11.5px/1.35 'DM Sans';font-style:normal;color:#6A7C86}
+.fsres{margin-top:10px;padding:10px 12px;border-radius:14px;font:500 12.5px/1.4 'DM Sans';color:#2F5A49;background:#E3F2EA}.fsres.fsno{background:#FBE7DF;color:#8A3B22}.fsres b{display:block;font-weight:700;font-size:13.5px}
+.facx .fkv{margin-top:8px}.facx .fkv small{display:block;font:700 10px 'DM Sans';letter-spacing:1.2px;color:#9A8462;margin-top:8px}.facx code{display:block;font:500 11.5px/1.4 ui-monospace,monospace;color:#072E43;background:#F4EBDB;border-radius:10px;padding:7px 9px;word-break:break-all;margin-top:3px}
+.facx .fbt{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.facx .fbt .chip{cursor:pointer}
+.masop{margin-top:14px;padding:14px 16px;border-radius:20px;border:1px dashed #D9C29B;cursor:pointer;text-align:center}.masop span{display:block;font:700 14px 'DM Sans';color:#072E43}.masop em{display:block;font:500 11.5px 'DM Sans';font-style:normal;color:#6A7C86;margin-top:3px}
+.xrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font:600 13px/1.35 'DM Sans';color:#072E43}.xrow input{width:18px;height:18px;margin-top:1px;accent-color:#DC795A}
 
 /* panel */
 #s-panel{background:#F5EBDA}
@@ -3482,6 +3503,8 @@ var M77LOGO = {
   window.addEventListener('offline', function () { liveBar('off'); });
   setInterval(liveCheck, 5000);
   setTimeout(liveCheck, 300);
+  /* app simple: lo que un socio prende en Ajustes › Más opciones (sin dato del servidor = todo prendido) */
+  function X(k) { return !S.cfg || !S.cfg.extras || !!S.cfg.extras[k]; }
   function go(r) { if (location.hash !== '#' + r) location.hash = r; else show(r); }
   function show(r) {
     {
@@ -3522,6 +3545,8 @@ var M77LOGO = {
   }
 
   /* ---------- Inicio ---------- */
+
+  // Inicio simple: sin «Para ti» (álbum y foto del mes apagados); la ruta de premios vive en la pestaña Sellos
 
   /* ---------- Canje (llegaste al nivel) ---------- */
   
@@ -3676,6 +3701,8 @@ var M77LOGO = {
 
   /* ---------- Sellos ---------- */
   
+  /* ---------- Fotos (app simple): publica tu foto etiquetando al Muelle → fichas + foto de regalo con IA ---------- */
+  
   /* ---------- Fotos del mes ---------- */
   var HEART = '', FOTO = '';
 
@@ -3718,6 +3745,11 @@ var M77LOGO = {
     // a waiter only sees what a waiter can do; socio-only blocks are hidden, not just blocked
     var so = socio();
     [$('.dishes', s), $('.stadm', s), $('.proofs', s), $('.concurso', s), secs[1]].forEach(function (x) { if (x) x.hidden = !so; });
+    // app simple: lo apagado en «Más opciones para los clientes» tampoco ocupa lugar en el panel
+    if (!X('fotoMes')) { var cz = $('.concurso', s); if (cz) cz.hidden = true; }
+    if (ph) ph.hidden = !X('fotoMes') && !S.photos.length;
+    if (!X('album')) { var sa = $('.stadm', s); if (sa) sa.hidden = true; }
+    renderFac(s);
     var gear = $('.rb', s); if (gear) gear.hidden = !so;
     // registro
     var lg = secs[2];
@@ -3736,18 +3768,20 @@ var M77LOGO = {
     ajustes: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
     juegos: '<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/>'
   };
-  var TABS = [['caja', 'Caja'], ['juegos', 'Juegos'], ['hoy', 'Hoy']];
+  // app simple: meseros 2 pestañas (Caja, Juegos); administrador 4 (Hoy, Caja, Clientes, Ajustes)
+  var TABS = [['caja', 'Caja'], ['juegos', 'Juegos']];
+  // en Ajustes, lo que casi no se toca queda dentro de «Más opciones»
+  function esMas(x, secs) { var c = x.classList; return c.contains('stadm') || c.contains('ctrl') || c.contains('costs') || c.contains('bkp') || x === secs[2]; }
   function tabDe(x, secs) {
     var c = x.classList, P = APP === 'personal';
     if (c.contains('hd') || c.contains('pinst')) return '';
-    if (c.contains('sell') || c.contains('gcards')) return 'caja';
+    if (c.contains('whob')) return P ? 'caja' : 'hoy';
+    if (c.contains('sell') || c.contains('gcards') || c.contains('facsim')) return 'caja';
     if (c.contains('sala') || c.contains('wins')) return P ? 'juegos' : 'caja';
-    if (c.contains('today') || c.contains('whob') || c.contains('kp')) return 'hoy';
-    if (c.contains('clis') || c.contains('claims') || c.contains('proofs') || c.contains('concurso') || c.contains('advids')) return 'clientes';
-    if (c.contains('dishes') || c.contains('stadm') || c.contains('ctrl') || c.contains('costs')) return 'premios';
-    if (c.contains('bkp')) return 'ajustes';
-    if (x === secs[0]) return P ? 'hoy' : 'clientes';
-    return P ? 'hoy' : 'ajustes';
+    if (P) return 'nada';
+    if (c.contains('today') || c.contains('kp') || c.contains('claims') || c.contains('proofs') || x === secs[0]) return 'hoy';
+    if (c.contains('clis') || c.contains('concurso') || c.contains('advids')) return 'clientes';
+    return 'ajustes';
   }
   function panelTabs(s, secs) {
     var cur = LOC.ptab && TABS.some(function (t) { return t[0] === LOC.ptab; }) ? LOC.ptab : TABS[0][0];
@@ -3758,7 +3792,14 @@ var M77LOGO = {
     }
     if (bar) $$('div', bar).forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-tab') === cur); });
     var wrap = $('.wrap', s), n = {};
-    $$('.wrap > *', s).forEach(function (x) { var k = tabDe(x, secs); x.classList.toggle('tabout', !!k && k !== cur); if (k && !x.hidden) n[k] = 1; });
+    var mas = $('.masop', s);
+    ;
+    if (mas) mas.innerHTML = '<span>' + (LOC.masOp ? 'Ocultar más opciones' : 'Más opciones') + '</span><em>Copias, costos, control de premios, registro de cambios' + (X('album') ? ', sellos del álbum' : '') + '</em>';
+    $$('.wrap > *', s).forEach(function (x) {
+      var k = tabDe(x, secs), fuera = !!k && k !== cur;
+      if (!fuera && APP === 'admin' && k === 'ajustes' && esMas(x, secs) && !LOC.masOp) fuera = true;
+      x.classList.toggle('tabout', fuera); if (k && !x.hidden) n[k] = 1;
+    });
     var hint = $('.tabvacio', s);
     if (!n[cur]) { if (!hint) wrap.insertAdjacentHTML('beforeend', '<p class="tabvacio">Aquí no hay nada para ti todavía.</p>'); }
     else if (hint) hint.remove();
@@ -3767,6 +3808,36 @@ var M77LOGO = {
     LOC.ptab = k; save(); panelTabs(sec('panel'), $$('.sec:not(.dishes):not(.proofs):not(.concurso):not(.sala):not(.wins):not(.ctrl):not(.advids):not(.gcards):not(.stadm):not(.xadm):not(.clis)', sec('panel')));
     window.scrollTo({ top: 0 }); if (then) setTimeout(then, 60);
   }
+  /* ---------- facturación: simulador (Caja) y conexión con el programa de facturación (Ajustes) ---------- */
+  var FAC = { list: null, llave: '', url: '', ver: false, res: '' };
+
+  function renderFac(s) {
+    return;
+    var b = $('.facsim', s), g = $('.gcards', s) || $('.sell', s);
+    if (!b && g) {
+      g.insertAdjacentHTML('beforebegin', '<div class="c sec xadm facsim"><div class="h"><div class="h2" style="font-size:16px">Simulador de facturas</div><span class="chip c2" style="pointer-events:none">Pruebas</span></div>' +
+        '<p class="cxhint">Así llegarán los sellos cuando se conecte el programa de facturación. Escribe el celular o la cédula de un cliente y el valor: le llegan los sellos de verdad, con las mismas reglas.</p>' +
+        '<input class="field" id="fs-who" style="width:100%" inputmode="numeric" maxlength="13" placeholder="Celular o cédula del cliente" autocomplete="off">' +
+        '<div class="fsq">' + [12, 15, 32, 47].map(function (v) { return '<span class="chip" data-act="fac-amt" data-v="' + v + '" role="button" tabindex="0">$' + v + '</span>'; }).join('') + '</div>' +
+        '<div style="display:flex;gap:8px;margin-top:8px"><input class="field" id="fs-amt" inputmode="decimal" placeholder="Valor de la factura ($)" style="flex:1"><div class="btn" data-act="fac-sim" role="button" tabindex="0" style="margin:0;width:auto;padding:0 16px">Enviar</div></div>' +
+        errBox('fs-err') + '<div id="fs-res"></div><div class="lab" style="margin-top:14px">ÚLTIMAS FACTURAS RECIBIDAS</div><div class="fclist"></div></div>');
+      b = $('.facsim', s);
+    }
+    if (b) {  $('#fs-res', b).innerHTML = FAC.res; }
+    var x = $('.facx', s), d = $('.dishes', s);
+    if (!x && d) { d.insertAdjacentHTML('beforebegin', '<div class="c sec xadm facx"></div>'); x = $('.facx', s); }
+    if (x) {
+      var on = !!FAC.llave, url = FAC.url || (window.M77_CONFIG && M77_CONFIG.url) || '';
+      x.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Programa de facturación</div><span class="chip" style="pointer-events:none;color:' + (on ? '#3E8E6E' : '#6A7C86') + '">' + (on ? 'Llave activa' : 'Sin conectar') + '</span></div>' +
+        '<p class="cxhint">Cuando tengas el programa, crea la llave y entrégale estos datos a quien lo instala. Cada factura con el celular o la cédula de un cliente le suma sus sellos sola.</p>' +
+        (on ? '<div class="fkv"><small>DIRECCIÓN</small><code>' + esc(url || 'la dirección del servidor') + '</code><small>LLAVE</small><code>' + (FAC.ver ? esc(FAC.llave) : '••••••••••••' + esc(FAC.llave.slice(-4))) + '</code>' +
+          '<small>CADA FACTURA (POST, JSON)</small><code>{"accion":"factura","d":{"llave":"…","numero":"001-001-000000123","monto":25.50,"celular":"0991234567","cedula":"1712345678"}}</code></div>' +
+          '<div class="fbt"><span class="chip" data-act="fac-ver" role="button" tabindex="0">' + (FAC.ver ? 'Ocultar llave' : 'Ver llave') + '</span><span class="chip" data-act="fac-copy" role="button" tabindex="0">Copiar datos</span><span class="chip" data-act="fac-key" role="button" tabindex="0">Cambiar llave</span><span class="chip" data-act="fac-off" role="button" tabindex="0" style="color:#B4472C">Desconectar</span></div>'
+          : '<div class="btn ghost" data-act="fac-key" role="button" tabindex="0">Crear llave de conexión</div>') + errBox('fx-err');
+    }
+    if (FAC.list === null && !FAC.cargando) { FAC.cargando = 1;  }
+  }
+
   // acceso del personal: solo lo ven y lo cambian los socios
   
   // caja: one field for a phone (find the client), a prize code or a gift-card code
@@ -4301,6 +4372,17 @@ var M77LOGO = {
     if (act === 'follow-give') return followGive();
     if (act === 'log-all') return openLogAll();
     if (act === 'live-now') { liveBar(''); if (document.activeElement) document.activeElement.blur(); closeOv(); return refresh(); }
+
+    if (act === 'mas-op') { LOC.masOp = !LOC.masOp; save(); return goTab('ajustes'); }
+    if (act === 'fac-amt') { var fa = $('#fs-amt'); if (fa) fa.value = t.getAttribute('data-v'); return; }
+
+    if (act === 'fac-off') { (t.getAttribute('data-sure')); t.setAttribute('data-sure', '1'); t.textContent = '¿Seguro? Toca otra vez'; return; }
+    if (act === 'fac-ver') { FAC.ver = !FAC.ver; return renderFac(sec('panel')); }
+    if (act === 'fac-copy') {
+      var ftx = 'Conexión Muelle 77 (sellos automáticos)\nDirección: ' + (FAC.url || (window.M77_CONFIG && M77_CONFIG.url) || '') + '\nLlave: ' + FAC.llave + '\nCada factura: POST con texto JSON {"accion":"factura","d":{"llave":"<llave>","numero":"001-001-000000123","monto":25.50,"celular":"0991234567","cedula":"1712345678"}}\nCelular o cédula: al menos uno. La respuesta trae ok, estado (SELLADA, SIN_CLIENTE, NO_SUMA) y sellos.';
+      try { navigator.clipboard.writeText(ftx).then(function () { toast('Datos copiados. Pégalos en un mensaje para quien instala el programa.'); }, function () { toast('No se pudo copiar.'); }); } catch (e) { toast('No se pudo copiar.'); }
+      return;
+    }
 
     if (act === 'game-add') {  GED.push({ id: 0, name: '', how: '', prize: '', prizeMinor: '', adult: false, on: true });  var gl = $('#c-gn' + (GED.length - 1)); if (gl) gl.focus(); return; }
     if (act === 'game-del') {  var gi = +t.getAttribute('data-i'), gn = GED[gi].name || 'este juego'; GED.splice(gi, 1);  return toast('Quitaste ' + gn + '. Toca «Guardar» para confirmar.'); }
