@@ -3604,9 +3604,12 @@ var M77LOGO = {
   function liveCheck(force) {
     if (document.hidden) return;
     if ((APP === 'personal' || APP === 'admin') && !S.admin) return;
-    // clientes: cada 15 s para no saturar el servidor; cada 5 s mientras muestran su QR o un código en caja
-    ;
-    req('cambios', {}, { quiet: true, again: true, bg: true }).then(function (r) {
+    // cada cliente pregunta solo por lo suyo (respuesta corta, sin hacer fila en el servidor): cada 6 s, cada 3 s mientras muestra su QR o un código en caja
+    var staffApp = APP === 'personal' || APP === 'admin', qrOpen = !!$('#ov-qr:not([hidden]) .qrbox, #ov-qr:not([hidden]) .code');
+    if (!staffApp && !force && !qrOpen && Date.now() - LIVE.at < 5500) return;
+    if (LIVE.busy && Date.now() - LIVE.busy < 20000) return; LIVE.busy = Date.now();
+    req('cambios', staffApp ? {} : { c: S.cid || '' }, { quiet: true, again: true, bg: true }).then(function (r) {
+      LIVE.busy = 0;
       if (!r || !r.ok) { if (r && r.red && ++LIVE.fails >= 2) liveBar('off'); return; }
       if (LIVE.fails >= 2) liveBar(''); LIVE.fails = 0; LIVE.at = Date.now();
       var changed = LIVE.v !== null && r.v !== LIVE.v, first = LIVE.v === null;
@@ -3637,7 +3640,7 @@ var M77LOGO = {
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { refresh(); liveCheck(); } });
   window.addEventListener('online', function () { liveCheck(true); });
   window.addEventListener('offline', function () { liveBar('off'); });
-  setInterval(liveCheck, 5000);
+  setInterval(liveCheck, 3000);
   setTimeout(liveCheck, 300);
   /* app simple: lo que un socio prende en Ajustes › Más opciones (sin dato del servidor = todo prendido) */
   function X(k) { return !S.cfg || !S.cfg.extras || !!S.cfg.extras[k]; }
