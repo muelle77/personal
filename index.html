@@ -3681,7 +3681,7 @@ var M77LOGO = {
   function refresh(route) {
     var r = route || location.hash.slice(1);
     var p = Promise.resolve();
-    var q = (S.admin && r === 'panel') ? callS('panel', {}, { quiet: true, again: true }) : Promise.resolve();
+    var q = (S.admin && (r === 'panel' || APP === 'personal' || APP === 'admin')) ? callS('panel', {}, { quiet: true, again: true }) : Promise.resolve();
     return Promise.all([p, q]).then(function () { if (!$('.ov:not([hidden])') || r === 'panel') render(location.hash.slice(1) || 'inicio'); });
   }
   /* ---------- Sellos: each card (series) shuffles the 107 stamps with its own seed ---------- */
