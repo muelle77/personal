@@ -3554,8 +3554,15 @@ window.M77API = (function () {
         }, 80);
       });
     }
-    return fetch(CFG.url, { method: 'POST', credentials: 'omit', body: JSON.stringify({ accion: accion, d: d || {} }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow' })
-      .then(function (r) { return r.json(); })
+    // si una llamada se queda colgada (la red del celular o de Chrome), se corta a los 25 s y se reintenta una vez,
+    // para que la app nunca se quede «sin cargar nada»
+    function una() {
+      var ac = window.AbortController ? new AbortController() : null, tm = ac ? setTimeout(function () { ac.abort(); }, 25000) : 0;
+      return fetch(CFG.url, { method: 'POST', credentials: 'omit', body: JSON.stringify({ accion: accion, d: d || {} }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', signal: ac ? ac.signal : undefined })
+        .then(function (r) { clearTimeout(tm); return r.json(); }, function (e) { clearTimeout(tm); throw e; });
+    }
+    var lectura = /^(inicio|estado|panel|cambios|buscarCliente)$/.test(accion);
+    return una().catch(function (e) { if (lectura && e && e.name === 'AbortError') return una(); throw e; })
       .catch(function () { return { ok: false, red: true, error: 'Sin conexión. Revisa tu internet e intenta de nuevo.' }; });
   }
   // demo: install and seed before the app reads its session, so the first open already shows Andrea
