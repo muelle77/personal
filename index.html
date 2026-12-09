@@ -3849,6 +3849,7 @@ var M77LOGO = {
     LOC.avisoDia = hoy; save(); setTimeout(function () { (!$('.ov:not([hidden])')); }, 700);
   }
   function render(r) {
+    if ((APP === 'personal' || APP === 'admin') && r !== 'panel') { if (!S.admin) return; r = 'panel'; }
     if (r === 'inicio') {  avisoRacha(); }
 
     if (r === 'panel') renderPanel();
