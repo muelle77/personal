@@ -945,6 +945,122 @@ body.sintabs .adtabs{display:none}
 .pzt span{display:block;font-size:13px;color:#B4553A;font-weight:600}
 .pzb{display:flex;gap:10px;margin:12px 0 4px}.pzb .btn{flex:1;margin:0}
 
+/* sin «tirar para recargar» de Chrome: la app se actualiza sola; la hoja se cierra deslizando hacia abajo */
+html,body{overscroll-behavior-y:none}
+.ov .sheet{overscroll-behavior:contain;touch-action:pan-y}
+.sheet .grab{padding:10px 40px;margin:-10px auto 4px;background-clip:content-box;box-sizing:content-box;cursor:grab}
+
+/* Sellos: cómo ganar sellos (tabla de valores) */
+.ganax{margin-top:16px;padding:18px 16px 16px;border-radius:26px;background:#FFFCF4;box-shadow:0 10px 30px -18px rgba(7,46,67,.35)}
+.ganax .h{margin-bottom:2px}
+.ganax .gt{margin:2px 0 10px;font-size:13px;color:#6A7C86}
+.ganax .gr{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;background:#FFF8EE;margin-bottom:8px;border:1.5px solid #F1E4CF}
+.ganax .gr .gv{flex:1;font-weight:700;color:#072E43;font-size:15px}
+.ganax .gr b{font-size:14px;color:#072E43;min-width:62px;text-align:right}
+.ganax .gst{display:flex;gap:4px}
+.ganax .gst i{width:16px;height:16px;border-radius:50%;background:linear-gradient(145deg,#F0A07E,#DC795A);box-shadow:0 2px 4px rgba(220,121,90,.35)}
+.ganax .gr.best{background:linear-gradient(135deg,#0B3A55,#072E43);border-color:#072E43}
+.ganax .gr.best .gv,.ganax .gr.best b{color:#fff}
+.ganax .gr.best .gst i{background:linear-gradient(145deg,#FFD27A,#F2A93B)}
+.ganax .gtip{font-size:12.5px;color:#B4553A;font-weight:600;margin:4px 0 0}
+.ganax .gex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ganax .gex span{font-size:12.5px;background:#EEF4F2;color:#2F5D52;padding:7px 11px;border-radius:999px}
+.ganax .gex span.hot{background:#FDE4D8;color:#B4553A}
+/* racha que premia (9-dic-2026): 3 visitas = +1 sello, nunca quita sellos */
+#s-inicio .rcx{margin:14px 0 0;padding:16px;border-radius:24px;background:#FFFCF4;box-shadow:0 10px 30px -18px rgba(7,46,67,.4)}
+#s-inicio .rcx .rh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#s-inicio .rcx .rh b{font:700 16px 'Josefin Sans','DM Sans',sans-serif;color:#072E43}
+#s-inicio .rcx .rh span{font:700 11px 'DM Sans',sans-serif;color:#3E8E6E;background:#E4F1EC;padding:5px 10px;border-radius:999px;white-space:nowrap}
+#s-inicio .rcx .dots{display:flex;align-items:center;gap:8px;margin:14px 0 10px}
+#s-inicio .rcx .dot{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 15px 'DM Sans',sans-serif;background:#F6EEDF;color:#9AA9B1}
+#s-inicio .rcx .dot.on{background:linear-gradient(145deg,#F0A07E,#DC795A);color:#fff;box-shadow:0 4px 10px rgba(220,121,90,.4)}
+#s-inicio .rcx .dot.gift{background:#FFF1D6;border:2px dashed #F2A93B;color:#B97A12}
+#s-inicio .rcx .ln{flex:1;height:4px;border-radius:2px;background:#F1E4CF}
+#s-inicio .rcx .ln.on{background:#DC795A}
+#s-inicio .rcx p{margin:0;font:500 13.5px/1.4 'DM Sans',sans-serif;color:#33505F}
+#s-inicio .rcx p b{color:#072E43}
+#s-inicio .rcx .dl{margin-top:8px;font:600 12.5px 'DM Sans',sans-serif;color:#B4553A}
+#s-inicio .rcx .dl.ok{color:#3E8E6E}
+/* que la app enganche (9-dic-2026): cofre sorpresa, misión del mes, club VIP e insignias */
+#s-inicio .cofx{display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:14px 16px;border-radius:24px;background:linear-gradient(135deg,#FFF1D6,#FFE2A8);border:2px solid #F2C15B;box-shadow:0 10px 26px -14px rgba(185,122,18,.6);cursor:pointer}
+#s-inicio .cofx .chest{flex:none;animation:cofbob 1.8s ease-in-out infinite}
+#s-inicio .cofx .t b{display:block;font:700 16px 'Josefin Sans','DM Sans',sans-serif;color:#072E43}
+#s-inicio .cofx .t span{display:block;margin-top:3px;font:500 12.5px/1.35 'DM Sans',sans-serif;color:#7A5A1E}
+@keyframes cofbob{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-4px) rotate(-4deg)}60%{transform:translateY(-4px) rotate(4deg)}}
+.cofo{text-align:center;padding:6px 0 4px}
+.cofo .chest.big svg{width:120px;height:105px}
+.cofo .shake{display:inline-block;animation:cofshake .35s ease-in-out infinite}
+@keyframes cofshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg) scale(1.04)}75%{transform:rotate(8deg) scale(1.04)}}
+.cofo .prz{width:120px;height:120px;margin:4px auto 10px;border-radius:50%;background:radial-gradient(circle,#FFF4D8 0,#FFE2A8 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(242,193,91,.25),0 0 40px rgba(242,169,59,.6);animation:cofpop .5s cubic-bezier(.2,1.6,.4,1)}
+.cofo .prz .big{font:700 40px 'Josefin Sans','DM Sans',sans-serif;color:#B4553A;line-height:1}
+.cofo .prz span{font:700 13px 'DM Sans',sans-serif;color:#7A5A1E}
+@keyframes cofpop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.cofo h2{margin:8px 0 4px}
+.cofo .btn{margin-top:10px}
+#s-inicio .msnx{margin:14px 0 0;padding:16px;border-radius:24px;background:#F3F8FA;box-shadow:0 10px 30px -18px rgba(7,46,67,.4)}
+#s-inicio .msnx .rh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#s-inicio .msnx .rh b{font:700 16px 'Josefin Sans','DM Sans',sans-serif;color:#072E43}
+#s-inicio .msnx .rh span{font:700 11px 'DM Sans',sans-serif;color:#0F4562;background:#DDEBF1;padding:5px 10px;border-radius:999px;white-space:nowrap}
+#s-inicio .msnx p{margin:10px 0 4px;font:500 13.5px/1.4 'DM Sans',sans-serif;color:#33505F}
+#s-inicio .msnx p b{color:#072E43}
+#s-inicio .msnx .ml{display:flex;justify-content:space-between;margin-top:8px;font:600 12px 'DM Sans',sans-serif;color:#6A7C86}
+#s-inicio .msnx .ml em{font-style:normal;color:#072E43}
+#s-inicio .msnx .mb{height:8px;border-radius:4px;background:#DDE7EC;margin-top:4px;overflow:hidden}
+#s-inicio .msnx .mb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3E8E6E,#5DB38F)}
+.vipb{display:inline-block;margin-left:6px;padding:4px 9px;border-radius:999px;font:700 10.5px 'DM Sans',sans-serif;letter-spacing:.06em;vertical-align:middle}
+.vipb.v0{background:#E9C9A8;color:#6B3F17}.vipb.v1{background:#DCE3E8;color:#3B4A55}.vipb.v2{background:linear-gradient(135deg,#FFE29A,#F2B544);color:#6B4A08}
+.vipx .vr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(7,46,67,.07);opacity:.6}
+.vipx .vr.on,.vipx .vr.next{opacity:1}
+.vipx .vm{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 15px 'DM Sans',sans-serif}
+.vipx .vm.v0{background:#E9C9A8;color:#6B3F17}.vipx .vm.v1{background:#DCE3E8;color:#3B4A55}.vipx .vm.v2{background:linear-gradient(135deg,#FFE29A,#F2B544);color:#6B4A08}
+.vipx .vr .t{flex:1}.vipx .vr .t b{display:block;font:700 13.5px 'DM Sans',sans-serif;color:#072E43}.vipx .vr .t span{display:block;font:500 12px/1.35 'DM Sans',sans-serif;color:#6A7C86;margin-top:2px}
+.vipx,.insx{margin-top:16px;padding:18px 16px 16px;border-radius:26px;background:#FFFCF4;box-shadow:0 10px 30px -18px rgba(7,46,67,.35)}
+.vipx .h,.insx .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.vipx .gt{margin:4px 0 8px;font-size:13px;color:#6A7C86}
+.vipx .gtip{margin:10px 0 0;font:500 13px/1.4 'DM Sans',sans-serif;color:#33505F}
+#s-inicio .mc .vipb{display:block;width:max-content;margin:2px 0 10px;font:700 10.5px 'DM Sans',sans-serif;padding:4px 10px}
+/* medallas premium (bronce, plata, oro y especiales por rareza) */
+.insx{background:linear-gradient(180deg,#0B3A55,#072E43);color:#fff}
+.insx .h2{color:#fff}.insx .chip{background:rgba(255,255,255,.12);color:#FFE29A;border:1px solid rgba(255,226,154,.35)}
+.insx .inxt{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:12px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,226,154,.25);cursor:pointer}
+.insx .inxt .t{flex:1;min-width:0}.insx .inxt small{display:block;font:700 10px 'DM Sans',sans-serif;letter-spacing:.12em;color:#FFE29A}
+.insx .inxt b{display:block;font:700 14.5px 'DM Sans',sans-serif;color:#fff}.insx .inxt span{display:block;font:500 12px 'DM Sans',sans-serif;color:#B7CAD4}
+.insx .inxt em{font:700 13px 'DM Sans',sans-serif;font-style:normal;color:#FFE29A}
+.insx .mb,.insv .mb{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+.insx .mb i,.insv .mb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#F2A93B,#FFE29A)}
+.insv .mb{background:#EDE3D2}
+.insx .ing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;margin-top:14px}
+.inb{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer}
+.inb span{font:600 11px/1.2 'DM Sans',sans-serif;color:#7F97A4}.inb.on span{color:#fff}
+.med{position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.med .mr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.med .md{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1C4A63;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.insv .med .md,.med.off .md{background:#E9EEF1;box-shadow:inset 0 2px 5px rgba(7,46,67,.12)}
+.med.t1 .md{background:linear-gradient(145deg,#F6C49B 0%,#C77A43 45%,#8E4E22 100%)}
+.med.t2 .md{background:linear-gradient(145deg,#FFFFFF 0%,#C9D3DA 45%,#7F8E98 100%)}
+.med.t3 .md,.med.r-legendaria.t9 .md{background:linear-gradient(145deg,#FFF6C8 0%,#F4C64E 40%,#B9800F 100%)}
+.med.r-comun.t9 .md{background:linear-gradient(145deg,#F8B597,#DC795A 55%,#A9482F)}
+.med.r-rara.t9 .md{background:linear-gradient(145deg,#9ED3E6,#2C7FA3 55%,#0F4562)}
+.med.r-epica.t9 .md{background:linear-gradient(145deg,#FFB38A,#E0603F 40%,#7A2E57)}
+.med.t1 .md,.med.t2 .md,.med.t3 .md,.med.t9 .md{box-shadow:inset 0 0 0 3px rgba(255,255,255,.45),inset 0 -6px 10px rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.35)}
+.med.t3,.med.r-legendaria.t9{filter:drop-shadow(0 0 10px rgba(255,214,110,.55))}
+.med .sh{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none}
+.med .sh:after{content:'';position:absolute;top:-30%;left:-60%;width:40%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:rotate(25deg);animation:medsh 3.6s ease-in-out infinite}
+@keyframes medsh{0%,60%{left:-60%}100%{left:130%}}
+.pips{display:flex;gap:4px}.pips i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}
+.pips i.p1.on{background:#C77A43}.pips i.p2.on{background:#D7DFE4}.pips i.p3.on{background:#F4C64E}
+.rar{font:700 9.5px 'DM Sans',sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.1);color:#B7CAD4}
+.rar.r-rara{color:#9ED3E6}.rar.r-epica{color:#FFB38A}.rar.r-legendaria{color:#FFE29A;background:rgba(244,198,78,.18)}
+.insv{position:relative}.insv .med{margin:6px auto 10px}
+.insv .burst{position:absolute;left:50%;top:60px;width:220px;height:220px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,214,110,.55),rgba(255,214,110,0) 70%);animation:cofpop .6s ease-out}
+.insv .itr{display:flex;justify-content:center;gap:18px;margin:10px 0 6px}
+.insv .itr>div{display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.55}.insv .itr>div.on{opacity:1}
+.insv .itr b{font:700 12px 'DM Sans',sans-serif;color:#072E43}.insv .itr span{font:500 11px 'DM Sans',sans-serif;color:#6A7C86}
+.insv .ml{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font:600 12.5px 'DM Sans',sans-serif;color:#6A7C86;text-align:left}.insv .ml em{font-style:normal;color:#072E43;flex:none}
+.fp .igcod{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:14px;background:#FFF8EE;border:1.5px dashed #F2A93B;width:max-content}
+.fp .igcod b{font:700 20px 'Josefin Sans','DM Sans',sans-serif;letter-spacing:.08em;color:#072E43}
+.fp .igcod span{font:700 12px 'DM Sans',sans-serif;color:#DC795A;cursor:pointer;text-decoration:underline}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -3473,7 +3589,7 @@ var M77LOGO = {
   // Ajustes del programa: los edita un socio desde el panel del local
   function defaultCfg() {
     return {
-      min: 15, marea: 30, warn: 5, bday: 'Postre gratis', gifts: [10, 25, 50], firstDouble: true, fotoTema: 'Atardecer en el Muelle', fotoPlato: 'Plato de la casa', fotoFichas: 10,
+      min: 15, marea: 180, warn: 7, racha: { on: true, dias: 15, n: 3, gap: 1 }, bday: 'Postre gratis', gifts: [10, 25, 50], firstDouble: true, fotoTema: 'Atardecer en el Muelle', fotoPlato: 'Plato de la casa', fotoFichas: 10,
       dishes: defaultDishes(),
       ig: '@muelle77', games: defaultGames(), earn: defaultEarn(),
       play: { days: [0, 1, 2, 3, 4, 5, 6], from: '15:00', to: '18:00' }, playMode: 'auto',
@@ -3514,7 +3630,7 @@ var M77LOGO = {
   /* ---------- Estado: lo manda el servidor ---------- */
   var KEY = 'm77-personal';
   var LOC = (function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
-  function emptyMe() { return { user: null, stamps: 0, lvl: 0, days: 30, series: 0, album: [], newSt: [], visits: 0, fichas: 0, lots: [], fcode: null, adult: true, turn: null, earnSt: {}, giftsLeft: 1, giftedIn: 0, prizes: [], inv: '', invited: [], gcs: [], myVid: null, bday: null, claims: null, mias: [] }; }
+  function emptyMe() { return { user: null, stamps: 0, lvl: 0, days: 180, racha: null, cofres: [], ins: [], vip: null, mision: null, series: 0, album: [], newSt: [], visits: 0, fichas: 0, lots: [], fcode: null, adult: true, turn: null, earnSt: {}, giftsLeft: 1, giftedIn: 0, prizes: [], inv: '', invited: [], gcs: [], myVid: null, bday: null, claims: null, mias: [] }; }
   function emptyPanel() { return { staff: null, admin: false, kpi: [0, 0, 0, 0], log: [], turns: [], wins: [], pgcs: [], photos: [], proofs: [], stats: {}, vids: [], waiters: [], winsToday: 0, dishesAll: null }; }
   var S = Object.assign({ cfg: defaultCfg(), open: false, af: LOC.af || 'all', gift: LOC.gift || 25, gpay: LOC.gpay || 'tr', fotos: [], fseg: 0 }, emptyMe(), emptyPanel());
   LEVELS = S.cfg.levels;
@@ -3528,7 +3644,7 @@ var M77LOGO = {
     ;
     if (APP !== 'cliente' && r.staff) {
       S.staff = r.staff; S.admin = true;
-      ['kpi', 'log', 'turns', 'wins', 'photos', 'winsToday', 'capDay', 'ia', 'vapid', 'costos', 'costosCfg', 'backup', 'today', 'alerts', 'cfgFull', 'undo'].forEach(function (k) { if (r[k] !== undefined) S[k] = r[k]; });
+      ['kpi', 'log', 'turns', 'wins', 'photos', 'winsToday', 'capDay', 'ia', 'vapid', 'costos', 'costosCfg', 'backup', 'today', 'alerts', 'cfgFull', 'undo', 'ig'].forEach(function (k) { if (r[k] !== undefined) S[k] = r[k]; });
       if (r.rank !== undefined) S.rankP = r.rank;
       S.pgcs = r.gcs || []; S.proofs = r.proofs || []; S.concurso = r.concurso || []; S.stats = r.stats || {}; S.vids = r.vids || []; S.waiters = r.waiters || []; S.dishesAll = r.dishesAll || null; S.claims = r.claims || [];
       LOC.staff = r.staff;
@@ -3590,7 +3706,7 @@ var M77LOGO = {
   function line(path, color, size, sw) { return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'; }
   var P_CHECK = '<path d="M5 12l5 5 9-10"/>', P_X = '<path d="M6 6l12 12M18 6L6 18"/>', P_PLUS = '<path d="M12 5v14M5 12h14"/>';
   var P_FP = '<path d="M7.5 4.6A8.5 8.5 0 0 1 20.5 12v1.5M3.5 15.5V12a8.4 8.4 0 0 1 1.6-5"/><path d="M8 20a14 14 0 0 0 1.5-6.5V12a2.5 2.5 0 0 1 5 0v1.5a18 18 0 0 1-1.2 6.5"/><path d="M6 17.5c.6-1.3 1-2.7 1-4.2V12a5 5 0 0 1 10 0v1.5c0 1.7-.2 3.3-.6 4.8"/><path d="M12 12v1.5a22 22 0 0 1-2 8.5"/>';
-  
+  var P_GIFT = '<rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9C10 5 6 5 7 8c.5 1 3 1 5 1zM12 9c2-4 6-4 5-1-.5 1-3 1-5 1z"/>';
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ---------- scale the 390px design to the phone ---------- */
@@ -3736,7 +3852,78 @@ var M77LOGO = {
 
   // Inicio simple: sin «Para ti» (álbum y foto del mes apagados); la ruta de premios vive en la pestaña Sellos
 
-  // racha: los días que quedan y la fecha exacta (antes decía siempre «21 de diciembre»)
+  // racha que premia: N visitas, cada una dentro de X días de la anterior, dan +1 sello. Nunca quita sellos.
+  
+  /* ---------- que la app enganche: cofre sorpresa, misión del mes, club VIP e insignias ---------- */
+  var CHEST = '<svg viewBox="0 0 64 56" width="64" height="56"><path d="M6 24h52v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#C9822B"/><path d="M6 24c0-12 8-20 26-20s26 8 26 20z" fill="#E3A23F"/><path d="M6 24h52v6H6z" fill="#8A5518"/><rect x="27" y="22" width="10" height="13" rx="2" fill="#FFE29A" stroke="#8A5518" stroke-width="2"/><path d="M14 8v46M50 8v46" stroke="#8A5518" stroke-width="3" opacity=".5"/></svg>';
+  
+  function cofreOpen() {
+    var id = (S.cofres || [])[0]; if (!id) return;
+    var o = sheet('ov-qr', '<div class="cofo"><div class="chest big shake">' + CHEST + '</div><h2>Abriendo tu cofre…</h2></div>'), t0 = Date.now();
+    
+  }
+
+  /* insignias premium: medallas de bronce, plata y oro con progreso, y especiales por rareza */
+  var INS_IC = {
+    visitas: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M8 10h8"/>', rachas: '<path d="M3 13c3-4 6 4 9 0s6-4 9 0M3 18c3-4 6 4 9 0s6-4 9 0"/>',
+    amigos: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/>',
+    misiones: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>', premios: P_GIFT,
+    primera: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', cumple: '<path d="M4 21h16v-8H4zM4 16c2 1 4 1 6 0s4-1 6 0 3 1 4 0M12 13V9M12 6c1-1 1-2 0-3-1 1-1 2 0 3z"/>',
+    foto: '<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 7l2-3h4l2 3"/>', leyenda: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+    oro: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'
+  };
+  var TIER = ['', 'Bronce', 'Plata', 'Oro'], RAR = { comun: 'Común', rara: 'Rara', epica: 'Épica', legendaria: 'Legendaria' };
+  function insCls(b) { return b.tiers ? 't' + b.lvl : 'r-' + b.rar + (b.on ? ' t9' : ' t0'); }
+  function insNom(b) { return b.tiers && b.lvl ? b.t + ' · ' + TIER[b.lvl] : b.t; }
+  function insQue(b) { return b.d.replace('{n}', b.next || (b.tiers ? b.tiers[2] : '')).replace(/\((s|es)\)/g, (b.next || 2) > 1 ? '$1' : '').replace('(s)', ''); }
+  // la medalla: metal según el nivel; bloqueada con anillo de progreso
+  function medal(b, size) {
+    var pr = b.tiers && b.lvl < 3 ? Math.min(1, b.v / Math.max(1, b.next)) : 0, R = size / 2 + 5, C = 2 * Math.PI * (R - 2);
+    var ring = b.tiers && b.lvl < 3 && pr > 0 ? '<svg class="mr" width="' + (2 * R) + '" height="' + (2 * R) + '"><circle cx="' + R + '" cy="' + R + '" r="' + (R - 2) + '" fill="none" stroke="rgba(7,46,67,.08)" stroke-width="3"/><circle cx="' + R + '" cy="' + R + '" r="' + (R - 2) + '" fill="none" stroke="#DC795A" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + (C * pr).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 ' + R + ' ' + R + ')"/></svg>' : '';
+    var col = b.on ? '#fff' : '#9DAAB2';
+    return '<div class="med ' + insCls(b) + '" style="width:' + size + 'px;height:' + size + 'px">' + ring + '<div class="md">' + line(INS_IC[b.id] || INS_IC.oro, col, Math.round(size * 0.44), 2.1) + '</div>' + (b.on ? '<i class="sh"></i>' : '') + '</div>';
+  }
+
+  function insVer(id, nueva) {
+    var b = (S.ins || []).filter(function (x) { return x.id === id; })[0]; if (!b) return;
+    var tiers = b.tiers ? '<div class="itr">' + b.tiers.map(function (t, i) { return '<div class="' + (b.lvl > i ? 'on' : '') + '">' + medal({ id: b.id, tiers: [1], lvl: b.lvl > i ? i + 1 : 0, v: 0, next: 1, on: b.lvl > i }, 34).replace(/class="med t\d"/, 'class="med t' + (i + 1) + (b.lvl > i ? '' : ' off') + '"') + '<b>' + TIER[i + 1] + '</b><span>' + t + '</span></div>'; }).join('') + '</div>' : '';
+    var prog = b.tiers && b.lvl < 3 ? '<div class="ml"><span>' + esc(insQue(b)) + '</span><em>' + b.v + ' de ' + b.next + '</em></div><div class="mb"><i style="width:' + Math.round(Math.min(1, b.v / b.next) * 100) + '%"></i></div>' : '';
+    sheet('ov-qr', '<div class="cofo insv">' + (nueva ? '<div class="burst"></div>' : '') + medal(b, 110) + '<h2>' + (nueva ? '¡Nueva medalla!' : esc(insNom(b))) + '</h2>' +
+      '<p class="t">' + (nueva ? '<b>' + esc(insNom(b)) + '</b>. ' : '') + (b.tiers ? (b.lvl >= 3 ? '¡La tienes en oro! Lo más alto.' : b.lvl ? 'Siguiente: ' + TIER[b.lvl + 1] + '.' : 'Aún no la tienes.') : esc(b.d) + '. ' + (b.on ? '' : 'Aún no la tienes.') + ' Medalla ' + RAR[b.rar].toLowerCase() + '.') + '</p>' + tiers + prog +
+      (b.on ? '<div class="btn" data-act="ins-share" data-id="' + b.id + '" role="button" tabindex="0">Compartir en mis historias</div>' : '') + '<div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div></div>');
+  }
+  // avisa cada medalla nueva o que sube de nivel (la primera vez solo guarda las que ya tenía)
+  
+  // imagen 1080x1920 de la medalla para la historia de Instagram (con @muelle77 para que nos etiqueten)
+  function insShare(id) {
+    var b = (S.ins || []).filter(function (x) { return x.id === id; })[0]; if (!b) return;
+    var cv = document.createElement('canvas'), W = 1080, H = 1920; cv.width = W; cv.height = H;
+    var g = cv.getContext('2d'), F = function (w, z) { return w + ' ' + z + 'px "DM Sans", Arial, sans-serif'; };
+    var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0B3A55'); gr.addColorStop(1, '#041F2E'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    var glow = g.createRadialGradient(W / 2, 800, 60, W / 2, 800, 520); glow.addColorStop(0, 'rgba(255,214,140,.45)'); glow.addColorStop(1, 'rgba(255,214,140,0)'); g.fillStyle = glow; g.fillRect(0, 280, W, 1040);
+    g.textAlign = 'center'; g.fillStyle = '#F6EBD9'; g.font = F('700', 72); g.fillText('MUELLE 77', W / 2, 260);
+    var M = { 1: ['#F0B58A', '#A8612F'], 2: ['#FFFFFF', '#9AA9B3'], 3: ['#FFF0B0', '#D39A1E'], 9: ['#F6A585', '#C9573A'] }, lv = b.tiers ? b.lvl : 9;
+    if (b.rar === 'legendaria') lv = 3; if (b.rar === 'rara') lv = 2;
+    var cg = g.createLinearGradient(W / 2 - 240, 560, W / 2 + 240, 1040); cg.addColorStop(0, M[lv][0]); cg.addColorStop(1, M[lv][1]);
+    g.fillStyle = cg; g.beginPath(); g.arc(W / 2, 800, 240, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 10; g.beginPath(); g.arc(W / 2, 800, 205, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#E58A5F'; g.font = F('700', 44); g.fillText(b.tiers ? 'MEDALLA ' + TIER[b.lvl].toUpperCase() : 'MEDALLA ' + RAR[b.rar].toUpperCase(), W / 2, 1170);
+    g.fillStyle = '#fff'; g.font = F('700', 84); g.fillText(b.t, W / 2, 1280);
+    g.fillStyle = '#B9CBD4'; g.font = F('500', 42); g.fillText(b.tiers ? b.d.replace('{n}', b.tiers[b.lvl - 1]).replace(/\((s|es)\)/g, b.tiers[b.lvl - 1] > 1 ? '$1' : '') : b.d, W / 2, 1360);
+    g.fillStyle = '#F6EBD9'; g.font = F('700', 56); g.fillText('@muelle77', W / 2, 1660);
+    var fin = function () {
+      cv.toBlob(function (bl) {
+        if (!bl) return toast('No se pudo crear la imagen.');
+        var name = 'medalla-muelle77-' + b.id + '.png', file = window.File ? new File([bl], name, { type: 'image/png' }) : null;
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: 'Mi medalla del Muelle 77' }).catch(function () { });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast('Imagen guardada. Súbela a tu historia etiquetando a @muelle77.');
+      }, 'image/png');
+    };
+    var im = new Image(); im.onload = function () { g.drawImage(im, W / 2 - 120, 680, 240, 240); fin(); }; im.onerror = fin;
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(line(INS_IC[b.id] || INS_IC.oro, '#ffffff', 240, 2).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
+  }
+  // vencimiento de los sellos: los días que quedan y la fecha exacta
 
   /* ---------- Sellos: tu ruta de premios, un camino en la playa ----------
      De abajo (salida) hacia arriba (premio mayor). Cada tramo es un nivel; tu figura avanza con tus sellos. */
@@ -3801,6 +3988,33 @@ var M77LOGO = {
     o.hidden = false;
     return o;
   }
+  /* deslizar la hoja hacia abajo para cerrarla (sin que Chrome recargue la página). Solo en hojas que se pueden cerrar
+     (tienen el fondo oscuro que cierra) y solo si lo que está debajo del dedo ya está arriba del todo */
+  (function () {
+    var D = null;
+    function arriba(el, sh) { for (; el && el !== sh.parentNode; el = el.parentNode) if (el.scrollTop > 0) return false; return true; }
+    document.addEventListener('touchstart', function (e) {
+      var sh = e.target.closest && e.target.closest('.ov:not([hidden]) .sheet'); D = null;
+      if (!sh || e.touches.length !== 1 || !sh.parentNode.querySelector('.dim[data-act="close"]')) return;
+      if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      D = { sh: sh, y: e.touches[0].clientY, dy: 0, ok: e.target.closest('.grab') ? true : arriba(e.target, sh) };
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!D || !D.ok) return;
+      D.dy = e.touches[0].clientY - D.y;
+      if (D.dy <= 0) { D.sh.style.transform = ''; return; }
+      e.preventDefault();
+      D.sh.style.transition = 'none'; D.sh.style.transform = 'translateY(' + D.dy + 'px)';
+    }, { passive: false });
+    document.addEventListener('touchend', function () {
+      if (!D) return; var d = D; D = null; if (!d.ok) return;
+      d.sh.style.transition = 'transform .2s ease';
+      if (d.dy > Math.min(120, d.sh.offsetHeight * 0.25)) {
+        d.sh.style.transform = 'translateY(100%)';
+        setTimeout(function () { var dim = d.sh.parentNode.querySelector('.dim[data-act="close"]'); d.sh.style.transform = ''; d.sh.style.transition = ''; if (dim) dim.click(); }, 180);
+      } else { d.sh.style.transform = ''; setTimeout(function () { d.sh.style.transition = ''; }, 220); }
+    }, { passive: true });
+  })();
   function qrSvg(text) {
     try {
       var q = qrcode(0, 'M'); q.addData(text); q.make();
@@ -3810,6 +4024,7 @@ var M77LOGO = {
 
   function tiersOn() { var t = S.cfg.tiers; return !!(S.cfg.tiersOn && t && !Array.isArray(t) && t.paso > 0); }
   function sellosDe(monto) { var t = S.cfg.tiers; if (!tiersOn()) return 1; return Math.max(1, Math.min(t.max || 3, Math.floor((monto + 0.001) / t.paso))); }
+  // «Cómo ganar sellos»: tabla de valores de la factura (motiva a consumir un poco más para llegar al siguiente sello)
 
   // botón «Instalar»: en Android/Chrome abre el aviso de instalación del propio teléfono; en iPhone muestra los pasos
   var INST = null, INST_BACK = false;
@@ -3938,6 +4153,17 @@ var M77LOGO = {
   
   /* ---------- Fotos (app simple): publica tu foto etiquetando al Muelle → fichas + foto de regalo con IA ---------- */
   
+  // Instagram automático: el cliente conecta su cuenta una vez (código por mensaje directo) y la app ve sola su mención
+  
+  function copiar(txt, ok) {
+    try { if (navigator.clipboard) return navigator.clipboard.writeText(txt).then(function () { if (ok) toast(ok); }, function () { }); } catch (e) { }
+    return Promise.resolve();
+  }
+  function igCli(act) {
+    
+    if (act === 'ig-copy') return copiar((S.ig || {}).cod || '', 'Código copiado. Pégalo en el mensaje a @' + (S.cfg.igUser || 'muelle77') + '.');
+    if (act === 'ig-open') { var u = '@' + (S.cfg.igUser || 'muelle77'); copiar(u, u + ' copiado. Pégalo en tu historia.'); window.open('https://www.instagram.com/', '_blank', 'noopener'); }
+  }
   /* ---------- Fotos del mes ---------- */
   var HEART = '', FOTO = '';
 
@@ -3986,7 +4212,7 @@ var M77LOGO = {
     if (!X('fotoMes')) { var cz = $('.concurso', s); if (cz) cz.hidden = true; }
     if (ph) ph.hidden = !S.photos.length;
     if (!X('album')) { var sa = $('.stadm', s); if (sa) sa.hidden = true; }
-     
+      renderIgAdm(s);
     var gear = $('.rb', s);
     if (gear && (APP === 'admin' || APP === 'personal')) { gear.hidden = false; gear.className = 'rb navy salir'; gear.setAttribute('aria-label', 'Salir'); gear.innerHTML = 'Salir'; }
     else if (gear) gear.hidden = !so;
@@ -4010,12 +4236,12 @@ var M77LOGO = {
   // app simple: meseros 2 pestañas (Caja, Juegos); administrador 4 (Hoy, Caja, Clientes, Ajustes)
   var TABS = [['caja', 'Caja']];
   // en Ajustes, lo que casi no se toca queda dentro de «Más opciones»
-  function esMas(x, secs) { var c = x.classList; return c.contains('stadm') || c.contains('ctrl') || c.contains('costs') || c.contains('bkp') || c.contains('facsim') || c.contains('facx') || c.contains('advids') || x === secs[2]; }
+  function esMas(x, secs) { var c = x.classList; return c.contains('stadm') || c.contains('ctrl') || c.contains('costs') || c.contains('bkp') || c.contains('facx') || c.contains('advids') || x === secs[2]; }
   function tabDe(x, secs) {
     var c = x.classList, P = APP === 'personal';
     if (c.contains('hd') || c.contains('pinst')) return '';
     if (c.contains('whob')) return P ? 'caja' : 'hoy';
-    if (c.contains('sell') || c.contains('gcards')) return 'caja';
+    if (c.contains('sell') || c.contains('gcards') || c.contains('facsim')) return 'caja'; // simulador de facturas a la vista en Caja (Fabricio prueba las apps)
     if (c.contains('dobx')) return 'hoy';
     if (c.contains('rankx')) return 'clientes';
     if (c.contains('sala') || c.contains('wins')) return 'caja';
@@ -4052,6 +4278,27 @@ var M77LOGO = {
   /* ---------- facturación: simulador (Caja) y conexión con el programa de facturación (Ajustes) ---------- */
   var FAC = { list: null, llave: '', url: '', ver: false, res: '' };
 
+  /* Instagram: un socio conecta la cuenta de @muelle77 una vez (la llave queda en el servidor, nunca vuelve a la app) */
+  function renderIgAdm(s) {
+    return;
+    var x = $('.igx', s), d = $('.facx', s) || $('.dishes', s);
+    if (!x && d) { d.insertAdjacentHTML('beforebegin', '<div class="c sec xadm igx"></div>'); x = $('.igx', s); }
+    if (!x || $('#ig-tok', x) && document.activeElement === $('#ig-tok', x)) return;
+    var I = S.ig || {};
+    x.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Instagram automático</div><span class="chip ' + (I.on ? 'c3' : 'c2') + '" style="pointer-events:none">' + (I.on ? 'Conectado' : 'Sin conectar') + '</span></div>' +
+      (I.on ? '<p class="cxhint" style="color:#33505F">Cuenta <b style="color:#072E43">@' + esc(I.user) + '</b>. Cada 5 minutos revisamos las historias y fotos que nos mencionan. Las de clientes conectados aparecen en Hoy › Publicaciones por revisar: al aprobar, las fichas llegan al instante.' + (I.last ? ' Última revisión: ' + esc(I.last.slice(11, 16)) + '.' : '') + '</p>' +
+        (I.error ? '<p class="cxhint" style="color:#B4553A;font-weight:700">Instagram dio un error: ' + esc(I.error) + '</p>' : '') +
+        '<div style="display:flex;gap:8px"><div class="btn" data-act="ig-now" role="button" tabindex="0" style="margin:0;flex:1">Revisar ahora</div><div class="btn ghost" data-act="ig-off" role="button" tabindex="0" style="margin:0;flex:1">Desconectar</div></div>' :
+        '<p class="cxhint" style="color:#33505F">Conecta la cuenta de @muelle77 y la app verá sola cuando un cliente nos etiqueta en Instagram. Pega aquí la llave de acceso que te da Meta para desarrolladores (te guío paso a paso).</p>' +
+        '<textarea class="field" id="ig-tok" rows="3" placeholder="Llave de acceso de Instagram" autocomplete="off" spellcheck="false" style="width:100%;font-size:12px"></textarea>' + errBox('ig-err') +
+        '<div class="btn" data-act="ig-on" role="button" tabindex="0">Conectar Instagram</div>');
+  }
+  function igAdm(act) {
+
+    var tk = ($('#ig-tok') || {}).value || '';
+    
+  }
+
   // acceso del personal: solo lo ven y lo cambian los socios
   
   // caja: one field for a phone (find the client), a prize code or a gift-card code
@@ -4061,7 +4308,7 @@ var M77LOGO = {
     if (!c) return;
     var L = LEVELS[c.lvl - 1] || cur();
     box.innerHTML = '<div class="av" style="width:36px;height:36px;border-radius:50%;background:#DC795A;color:#fff;font:700 14px/36px DM Sans;text-align:center;flex:none">' + esc(c.name.charAt(0).toUpperCase()) + '</div>' +
-      '<div class="nm">' + esc(c.name) + '<em>' + c.stamps + ' sellos · Nivel ' + c.lvl + ' ' + esc(c.lvlName) + (c.first ? ' · primera visita' + (S.cfg.firstDouble ? ' (+1 sello)' : '') : '') + '</em>' +
+      '<div class="nm">' + esc(c.name) + (c.vip ? ' <span class="vipb v' + ['Bronce', 'Plata', 'Oro'].indexOf(c.vip) + '">VIP ' + esc(c.vip.toUpperCase()) + '</span>' : '') + '<em>' + (c.vip === 'Oro' ? 'Cliente Oro: salúdalo por su nombre y dale prioridad · ' : c.vip ? 'Cliente ' + esc(c.vip) + ': salúdalo por su nombre · ' : '') + c.stamps + ' sellos · Nivel ' + c.lvl + ' ' + esc(c.lvlName) + (c.first ? ' · primera visita' + (S.cfg.firstDouble ? ' (+1 sello)' : '') : '') + '</em>' +
       (c.bday ? '<em style="color:#B4553A;font-weight:700">Semana de cumpleaños: ' + esc(S.cfg.bday) + ' · <u data-act="bday-give" role="button" tabindex="0" style="cursor:pointer">Entregar</u></em>' : '') +
       (c.follow ? '<em style="color:#072E43;font-weight:700">¿Ya nos sigue en Instagram y TikTok? Míralo en su teléfono · <u data-act="follow-give" role="button" tabindex="0" style="cursor:pointer;color:#DC795A">Dar +' + c.follow + ' fichas</u></em>' : '') +
       ((c.retos || []).length ? '<em class="cxret">Retos de la semana (toca si lo cumplió):</em><span class="cxrs">' + c.retos.map(function (r) { var tx = '+' + r.n + ' ' + (r.p === 's' ? (r.n === 1 ? 'sello' : 'sellos') : (r.n === 1 ? 'ficha' : 'fichas')); return r.done ? '<i class="hecho">' + line(P_CHECK, '#3E8E6E', 11, 3.2) + esc(r.t) + '</i>' : '<i data-act="reto-ask" data-id="' + esc(r.id) + '" role="button" tabindex="0">' + esc(r.t) + ' <b>' + tx + '</b></i>'; }).join('') + '</span>' : '') +
@@ -4299,7 +4546,7 @@ var M77LOGO = {
   function gcOk(id) {
     var g = gcById(id); if (!g) return;
     
-    callS('regaloPago', { id: id }).then(function (r) { if (r.ok) { renderPanel(); toast('Tarjeta ' + esc(r.code) + ' creada. ' + esc(r.by) + ' la recibe en Mis regalos para enviársela a ' + esc(r.to) + '.'); } });
+    callS('regaloPago', { id: id }).then(function (r) { if (r.ok) { renderPanel(); toast('Tarjeta ' + esc(r.code) + ' creada. ' + esc(r.by) + ' la recibe en Mis regalos para enviársela a ' + esc(r.to) + (r.sellos ? ', y ganó ' + r.sellos + ' sello' + (r.sellos > 1 ? 's' : '') + ' por regalar' : '') + '.'); } });
   }
   function gcNo(id) {
 
@@ -4596,11 +4843,17 @@ var M77LOGO = {
     
     if (act === 'pz-copy') return pzCopy();
     if (act === 'pz-save') return pzSave();
+    if (act === 'cofre-open') return cofreOpen();
+    if (act === 'ins-ver') return insVer(t.getAttribute('data-id'));
+    if (act === 'ins-share') return insShare(t.getAttribute('data-id'));
     if (act === 'prize-show') { var pc = t.getAttribute('data-code');  }
     if (act === 'pick') { var pid = +t.getAttribute('data-id'); closeOv();  }
 
     if (act === 'push-on') return pushOn();
 
+    if (act === 'ig-on' || act === 'ig-now' || act === 'ig-off') return igAdm(act);
+    if (act === 'ig-cod' || act === 'ig-copy' || act === 'ig-open') return igCli(act);
+    
     if (act === 'pf-see') return sheet('ov-qr', '<h2>Captura del cliente</h2><img src="' + esc(t.getAttribute('data-img')) + '" alt="" style="width:100%;border-radius:16px;margin-top:10px"><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     
     if (act === 'turn-now') return giveTurn('now');
