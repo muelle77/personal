@@ -3591,7 +3591,7 @@ var M77LOGO = {
     return {
       min: 15, marea: 180, warn: 7, racha: { on: true, dias: 15, n: 3, gap: 1 }, bday: 'Postre gratis', gifts: [10, 25, 50], firstDouble: true, fotoTema: 'Atardecer en el Muelle', fotoPlato: 'Plato de la casa', fotoFichas: 10,
       dishes: defaultDishes(),
-      ig: '@muelle77', games: defaultGames(), earn: defaultEarn(),
+      ig: '@muelle.77', games: defaultGames(), earn: defaultEarn(),
       play: { days: [0, 1, 2, 3, 4, 5, 6], from: '15:00', to: '18:00' }, playMode: 'auto',
       levels: [
         { n: 1, name: 'Remador', need: 10, prize: 'Postre o bebida', icon: 'gift' },
@@ -3620,9 +3620,9 @@ var M77LOGO = {
   // ways to earn fichas: everything that gives Muelle 77 free publicity. per: day | week | once | each
   function defaultEarn() {
     return [
-      { id: 'story', name: 'Historia etiquetando a @muelle77', f: 2, per: 'day', kind: 'ig', how: 'Sube una historia en Instagram desde el Muelle etiquetando a @muelle77. Escribe tu usuario y toca «Ya la subí»: el Muelle ve tu mención en Instagram y te suma las fichas.' },
-      { id: 'reel', name: 'Reel o TikTok grabado en el Muelle', f: 5, per: 'week', kind: 'ig', how: 'Publica un reel o TikTok grabado en el local etiquetando a @muelle77 y toca «Ya lo publiqué». El Muelle ve tu etiqueta y te suma las fichas.' },
-      { id: 'follow', name: 'Síguenos en Instagram y TikTok', f: 5, per: 'once', kind: 'staff', how: 'Sigue a @muelle77 en Instagram y TikTok y muéstraselo al mesero en el local. Él te suma las fichas en el momento.' },
+      { id: 'story', name: 'Historia etiquetando a @muelle.77', f: 2, per: 'day', kind: 'ig', how: 'Sube una historia en Instagram desde el Muelle etiquetando a @muelle.77. Escribe tu usuario y toca «Ya la subí»: el Muelle ve tu mención en Instagram y te suma las fichas.' },
+      { id: 'reel', name: 'Reel o TikTok grabado en el Muelle', f: 5, per: 'week', kind: 'ig', how: 'Publica un reel o TikTok grabado en el local etiquetando a @muelle.77 y toca «Ya lo publiqué». El Muelle ve tu etiqueta y te suma las fichas.' },
+      { id: 'follow', name: 'Síguenos en Instagram y TikTok', f: 5, per: 'once', kind: 'staff', how: 'Sigue a @muelle.77 en Instagram y TikTok y muéstraselo al mesero en el local. Él te suma las fichas en el momento.' },
       { id: 'invite', name: 'Amigo que viene con tu código', f: 2, per: 'each', kind: 'auto', how: 'Cuando un amigo se registra con tu código y hace su primera compra, los dos ganan fichas.' }
     ];
   }
@@ -3894,7 +3894,7 @@ var M77LOGO = {
   }
   // avisa cada medalla nueva o que sube de nivel (la primera vez solo guarda las que ya tenía)
   
-  // imagen 1080x1920 de la medalla para la historia de Instagram (con @muelle77 para que nos etiqueten)
+  // imagen 1080x1920 de la medalla para la historia de Instagram (con @muelle.77 para que nos etiqueten)
   function insShare(id) {
     var b = (S.ins || []).filter(function (x) { return x.id === id; })[0]; if (!b) return;
     var cv = document.createElement('canvas'), W = 1080, H = 1920; cv.width = W; cv.height = H;
@@ -3910,14 +3910,14 @@ var M77LOGO = {
     g.fillStyle = '#E58A5F'; g.font = F('700', 44); g.fillText(b.tiers ? 'MEDALLA ' + TIER[b.lvl].toUpperCase() : 'MEDALLA ' + RAR[b.rar].toUpperCase(), W / 2, 1170);
     g.fillStyle = '#fff'; g.font = F('700', 84); g.fillText(b.t, W / 2, 1280);
     g.fillStyle = '#B9CBD4'; g.font = F('500', 42); g.fillText(b.tiers ? b.d.replace('{n}', b.tiers[b.lvl - 1]).replace(/\((s|es)\)/g, b.tiers[b.lvl - 1] > 1 ? '$1' : '') : b.d, W / 2, 1360);
-    g.fillStyle = '#F6EBD9'; g.font = F('700', 56); g.fillText('@muelle77', W / 2, 1660);
+    g.fillStyle = '#F6EBD9'; g.font = F('700', 56); g.fillText(String(S.cfg.ig || '@muelle.77'), W / 2, 1660);
     var fin = function () {
       cv.toBlob(function (bl) {
         if (!bl) return toast('No se pudo crear la imagen.');
         var name = 'medalla-muelle77-' + b.id + '.png', file = window.File ? new File([bl], name, { type: 'image/png' }) : null;
         if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: 'Mi medalla del Muelle 77' }).catch(function () { });
         var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast('Imagen guardada. Súbela a tu historia etiquetando a @muelle77.');
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast('Imagen guardada. Súbela a tu historia etiquetando a ' + String(S.cfg.ig || '@muelle.77') + '.');
       }, 'image/png');
     };
     var im = new Image(); im.onload = function () { g.drawImage(im, W / 2 - 120, 680, 240, 240); fin(); }; im.onerror = fin;
@@ -4161,8 +4161,8 @@ var M77LOGO = {
   }
   function igCli(act) {
     
-    if (act === 'ig-copy') return copiar((S.ig || {}).cod || '', 'Código copiado. Pégalo en el mensaje a @' + (S.cfg.igUser || 'muelle77') + '.');
-    if (act === 'ig-open') { var u = '@' + (S.cfg.igUser || 'muelle77'); copiar(u, u + ' copiado. Pégalo en tu historia.'); window.open('https://www.instagram.com/', '_blank', 'noopener'); }
+    if (act === 'ig-copy') return copiar((S.ig || {}).cod || '', 'Código copiado. Pégalo en el mensaje a @' + (S.cfg.igUser || 'muelle.77') + '.');
+    if (act === 'ig-open') { var u = '@' + (S.cfg.igUser || 'muelle.77'); copiar(u, u + ' copiado. Pégalo en tu historia.'); window.open('https://www.instagram.com/', '_blank', 'noopener'); }
   }
   /* ---------- Fotos del mes ---------- */
   var HEART = '', FOTO = '';
@@ -4278,7 +4278,7 @@ var M77LOGO = {
   /* ---------- facturación: simulador (Caja) y conexión con el programa de facturación (Ajustes) ---------- */
   var FAC = { list: null, llave: '', url: '', ver: false, res: '' };
 
-  /* Instagram: un socio conecta la cuenta de @muelle77 una vez (la llave queda en el servidor, nunca vuelve a la app) */
+  /* Instagram: un socio conecta la cuenta de @muelle.77 una vez (la llave queda en el servidor, nunca vuelve a la app) */
   function renderIgAdm(s) {
     return;
     var x = $('.igx', s), d = $('.facx', s) || $('.dishes', s);
@@ -4289,7 +4289,7 @@ var M77LOGO = {
       (I.on ? '<p class="cxhint" style="color:#33505F">Cuenta <b style="color:#072E43">@' + esc(I.user) + '</b>. Cada 5 minutos revisamos las historias y fotos que nos mencionan. Las de clientes conectados aparecen en Hoy › Publicaciones por revisar: al aprobar, las fichas llegan al instante.' + (I.last ? ' Última revisión: ' + esc(I.last.slice(11, 16)) + '.' : '') + '</p>' +
         (I.error ? '<p class="cxhint" style="color:#B4553A;font-weight:700">Instagram dio un error: ' + esc(I.error) + '</p>' : '') +
         '<div style="display:flex;gap:8px"><div class="btn" data-act="ig-now" role="button" tabindex="0" style="margin:0;flex:1">Revisar ahora</div><div class="btn ghost" data-act="ig-off" role="button" tabindex="0" style="margin:0;flex:1">Desconectar</div></div>' :
-        '<p class="cxhint" style="color:#33505F">Conecta la cuenta de @muelle77 y la app verá sola cuando un cliente nos etiqueta en Instagram. Pega aquí la llave de acceso que te da Meta para desarrolladores (te guío paso a paso).</p>' +
+        '<p class="cxhint" style="color:#33505F">Conecta la cuenta de @muelle.77 y la app verá sola cuando un cliente nos etiqueta en Instagram. Pega aquí la llave de acceso que te da Meta para desarrolladores (te guío paso a paso).</p>' +
         '<textarea class="field" id="ig-tok" rows="3" placeholder="Llave de acceso de Instagram" autocomplete="off" spellcheck="false" style="width:100%;font-size:12px"></textarea>' + errBox('ig-err') +
         '<div class="btn" data-act="ig-on" role="button" tabindex="0">Conectar Instagram</div>');
   }
@@ -4414,14 +4414,14 @@ var M77LOGO = {
   // gifting: only to registered users, limited per month, received fichas can't be re-gifted, expiry is kept
 
   // earn without screenshots: the client gives their @usuario once (the app remembers it) and taps one button;
-  // a socio checks the tag to @muelle77 on Instagram/TikTok. «Síguenos» is marked by the waiter at the local.
+  // a socio checks the tag to @muelle.77 on Instagram/TikTok. «Síguenos» is marked by the waiter at the local.
 
   /* ---------- Crea tu imagen: Gemini convierte la foto en personajes 3D en una playa; la app le pone el logo ---------- */
   var IMG_SRC = '', IMGS = [], IMG_SEL = 0, P_SPARK = '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>';
 
   // revisa la foto en el teléfono antes de gastar el intento: tamaño, luz y nitidez
 
-  // story 1080x1920: AI image + soft gradient at the bottom + official vertical logo + @muelle77, above Instagram's reply bar
+  // story 1080x1920: AI image + soft gradient at the bottom + official vertical logo + @muelle.77, above Instagram's reply bar
 
   function renderSala(s) {
     var box = $('.sala', s), m = S.cfg.playMode, open = playOpen(), so = socio();
