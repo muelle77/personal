@@ -4290,7 +4290,8 @@ var M77LOGO = {
         (I.error ? '<p class="cxhint" style="color:#B4553A;font-weight:700">Instagram dio un error: ' + esc(I.error) + '</p>' : '') +
         '<div style="display:flex;gap:8px"><div class="btn" data-act="ig-now" role="button" tabindex="0" style="margin:0;flex:1">Revisar ahora</div><div class="btn ghost" data-act="ig-off" role="button" tabindex="0" style="margin:0;flex:1">Desconectar</div></div>' :
         '<p class="cxhint" style="color:#33505F">Conecta la cuenta de @muelle.77 y la app verá sola cuando un cliente nos etiqueta en Instagram. Pega aquí la llave de acceso que te da Meta para desarrolladores (te guío paso a paso).</p>' +
-        '<textarea class="field" id="ig-tok" rows="3" placeholder="Llave de acceso de Instagram" autocomplete="off" spellcheck="false" style="width:100%;font-size:12px"></textarea>' + errBox('ig-err') +
+        '<textarea class="field" id="ig-tok" rows="3" placeholder="Llave de acceso de Instagram" autocomplete="off" spellcheck="false" style="width:100%;font-size:12px"></textarea>' +
+        '<input class="field" id="ig-uid" inputmode="numeric" maxlength="24" placeholder="Número de la cuenta (debajo de muelle.77 en Meta, empieza con 1784)" autocomplete="off" style="width:100%;margin-top:8px;font-size:12px">' + errBox('ig-err') +
         '<div class="btn" data-act="ig-on" role="button" tabindex="0">Conectar Instagram</div>');
   }
   function igAdm(act) {
