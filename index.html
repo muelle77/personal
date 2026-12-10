@@ -1079,6 +1079,7 @@ html,body{overscroll-behavior-y:none}
 .fpill .coin::after{inset:4px;border-width:1.5px}
 .fpill b{font:700 17px/1 'Josefin Sans';margin-top:3px}
 .fpill span{font:600 11px 'DM Sans';opacity:.85}
+.fin .earn2{flex-wrap:wrap;row-gap:8px}
 
 </style>
 </head><body>
@@ -3648,7 +3649,9 @@ var M77LOGO = {
     return [
       { id: 'story', name: 'Historia etiquetando a @muelle.77', f: 2, per: 'day', kind: 'ig', how: 'Sube una historia en Instagram desde el Muelle etiquetando a @muelle.77. Escribe tu usuario y toca «Ya la subí»: el Muelle ve tu mención en Instagram y te suma las fichas.' },
       { id: 'reel', name: 'Reel o TikTok grabado en el Muelle', f: 5, per: 'week', kind: 'ig', how: 'Publica un reel o TikTok grabado en el local etiquetando a @muelle.77 y toca «Ya lo publiqué». El Muelle ve tu etiqueta y te suma las fichas.' },
-      { id: 'invite', name: 'Amigo que viene con tu código', f: 2, per: 'each', kind: 'auto', how: 'Cuando un amigo se registra con tu código y hace su primera compra, los dos ganan fichas.' }
+      { id: 'invite', name: 'Amigo que viene con tu código', f: 2, per: 'each', kind: 'auto', how: 'Cuando un amigo se registra con tu código y hace su primera compra, los dos ganan fichas.' },
+      { id: 'visita', name: 'Cada visita con factura', f: 1, per: 'visit', kind: 'auto', how: 'Cada vez que vienes y sumas sellos con tu factura, te llega 1 ficha sola (una por día).' },
+      { id: 'avisos', name: 'Activa los avisos en tu celular', f: 2, per: 'once', kind: 'auto', how: 'Activa los avisos de la app en tu celular y te llegan las fichas al instante.' }
     ];
   }
   var LEVELS;
