@@ -1081,6 +1081,8 @@ html,body{overscroll-behavior-y:none}
 .fpill span{font:600 11px 'DM Sans';opacity:.85}
 .fin .earn2{flex-wrap:wrap;row-gap:8px}
 
+.fsigue{margin-top:14px;padding:14px 16px;text-align:center}.fsigue span:first-child{display:block;font:500 13px/1.45 'DM Sans';color:#6A7C86}.fsigue .flink{display:inline-block;margin-top:8px;font:700 13px 'DM Sans';color:#DC795A;text-decoration:underline;cursor:pointer}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -4717,6 +4719,20 @@ var M77LOGO = {
       '<p><b>Menores de edad.</b> Si tienes menos de 15 años, regístrate con permiso de tu mamá, papá o representante.</p></div>';
   }
 
+  // Cerrar sesión (11-dic-2026, Fabricio): para un celular compartido; no borra nada
+  function salirCliente() {
+    var u = S.user || {};
+    sheet('ov-qr', '<div class="cfg"><h2>¿Cerrar sesión?</h2><p class="t">Sales de la cuenta de <b>' + esc(u.name || '') + '</b> en este celular. <b>No se borra nada:</b> tus sellos, fichas y premios quedan guardados.</p>' +
+      '<p class="t">Para volver a entrar toca «Ya tengo cuenta» y usa tu celular y tu fecha de nacimiento. Los avisos se apagan en este celular.</p>' +
+      '<div class="btn" data-act="salir-c-go" role="button" tabindex="0">Cerrar sesión</div>' + CLOSE('Cancelar') + '</div>');
+  }
+  function salirClienteGo() {
+    function fin() { LOC.t = null; LOC.snap = null; bioOff('c'); Object.assign(S, emptyMe()); save(); closeOv(); go('registro'); toast('Cerraste sesión. Tus sellos quedan guardados.'); }
+    if (!S.push) return fin();
+    var sbp = pushOk() ? navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }).catch(function () { return null; }) : Promise.resolve(null);
+    sbp.then(function (sb) { if (sb) sb.unsubscribe().catch(function () { });  }).then(fin, fin);
+  }
+
   /* ---------- (37) mis fotos: permisos y eliminar ---------- */
 
   /* ---------- (22) entrada de socios: clave y 2 pasos ---------- */
@@ -4880,6 +4896,9 @@ var M77LOGO = {
 
     if (act === 'priv-reg') { e.preventDefault();  }
 
+    if (act === 'salir-c') return salirCliente();
+    if (act === 'salir-c-go') return salirClienteGo();
+    
     if (act === 'my-photos') { S.fseg = 1; closeOv(); return go('fotos'); }
 
     if (act === 'backup-now') {  toast('Guardando la copia…');  }
@@ -4906,6 +4925,7 @@ var M77LOGO = {
     if (act === 'ig-on' || act === 'ig-now' || act === 'ig-off') return igAdm(act);
     if (act === 'ig-cod' || act === 'ig-copy' || act === 'ig-open' || act === 'ig-dm') return igCli(act);
     
+    if (act === 'pf-sigue') { var pu = t.getAttribute('data-u') || ''; return abrirIg('https://www.instagram.com/' + encodeURIComponent(pu) + '/', 'instagram://user?username=' + encodeURIComponent(pu)); }
     if (act === 'pf-see') return sheet('ov-qr', '<h2>Captura del cliente</h2><img src="' + esc(t.getAttribute('data-img')) + '" alt="" style="width:100%;border-radius:16px;margin-top:10px"><div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>');
     
     if (act === 'turn-now') return giveTurn('now');
