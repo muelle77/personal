@@ -1083,6 +1083,17 @@ html,body{overscroll-behavior-y:none}
 
 .fsigue{margin-top:14px;padding:14px 16px;text-align:center}.fsigue span:first-child{display:block;font:500 13px/1.45 'DM Sans';color:#6A7C86}.fsigue .flink{display:inline-block;margin-top:8px;font:700 13px 'DM Sans';color:#DC795A;text-decoration:underline;cursor:pointer}
 
+.insx .mfh{margin:4px 0 10px;font:500 12.5px/1.4 'DM Sans';color:#B7CAD4}.inxt b .mf{display:inline-block;text-decoration:none;vertical-align:1px;font:700 11px 'DM Sans';color:#DC795A;background:#FCE9DF;border-radius:999px;padding:2px 7px;margin-left:4px;white-space:nowrap}.itr .mf{display:block;font-style:normal;font:700 11px 'DM Sans';color:#DC795A;margin-top:2px}
+
+/* Cómo ganar fichas (11-dic-2026): cuadrícula ordenada de 3 columnas; ningún texto se monta en ningún ancho */
+body .fin .earn2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+body .fin .earn2 .e2{max-width:none;min-width:0;padding:10px 6px 9px;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+body .fin .e2 .ei{width:34px;height:34px}
+body .fin .e2 b{font-size:15px;margin-top:6px;line-height:1.1}
+body .fin .e2 em{font-size:11.5px;line-height:1.2;margin-top:2px;color:#D3E0E7;overflow-wrap:anywhere}
+body .fin .e2 i{font-size:10px;line-height:1.2;margin-top:3px;white-space:normal;overflow-wrap:anywhere}
+@media (max-width:340px){body .fin .earn2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -3915,12 +3926,14 @@ var M77LOGO = {
     return '<div class="med ' + insCls(b) + '" style="width:' + size + 'px;height:' + size + 'px">' + ring + '<div class="md">' + line(INS_IC[b.id] || INS_IC.oro, col, Math.round(size * 0.44), 2.1) + '</div>' + (b.on ? '<i class="sh"></i>' : '') + '</div>';
   }
 
+  function medF(b, lvl) { var f = b.f || []; return b.tiers ? f[(lvl || 1) - 1] || 0 : f[0] || 0; }
+  function fTxt(n) { return n ? '+' + n + ' ficha' + (n > 1 ? 's' : '') : ''; }
   function insVer(id, nueva) {
     var b = (S.ins || []).filter(function (x) { return x.id === id; })[0]; if (!b) return;
-    var tiers = b.tiers ? '<div class="itr">' + b.tiers.map(function (t, i) { return '<div class="' + (b.lvl > i ? 'on' : '') + '">' + medal({ id: b.id, tiers: [1], lvl: b.lvl > i ? i + 1 : 0, v: 0, next: 1, on: b.lvl > i }, 34).replace(/class="med t\d"/, 'class="med t' + (i + 1) + (b.lvl > i ? '' : ' off') + '"') + '<b>' + TIER[i + 1] + '</b><span>' + t + '</span></div>'; }).join('') + '</div>' : '';
+    var tiers = b.tiers ? '<div class="itr">' + b.tiers.map(function (t, i) { return '<div class="' + (b.lvl > i ? 'on' : '') + '">' + medal({ id: b.id, tiers: [1], lvl: b.lvl > i ? i + 1 : 0, v: 0, next: 1, on: b.lvl > i }, 34).replace(/class="med t\d"/, 'class="med t' + (i + 1) + (b.lvl > i ? '' : ' off') + '"') + '<b>' + TIER[i + 1] + '</b><span>' + t + '</span>' + (medF(b, i + 1) ? '<em class="mf">' + fTxt(medF(b, i + 1)) + '</em>' : '') + '</div>'; }).join('') + '</div>' : '';
     var prog = b.tiers && b.lvl < 3 ? '<div class="ml"><span>' + esc(insQue(b)) + '</span><em>' + b.v + ' de ' + b.next + '</em></div><div class="mb"><i style="width:' + Math.round(Math.min(1, b.v / b.next) * 100) + '%"></i></div>' : '';
     sheet('ov-qr', '<div class="cofo insv">' + (nueva ? '<div class="burst"></div>' : '') + medal(b, 110) + '<h2>' + (nueva ? '¡Nueva medalla!' : esc(insNom(b))) + '</h2>' +
-      '<p class="t">' + (nueva ? '<b>' + esc(insNom(b)) + '</b>. ' : '') + (b.tiers ? (b.lvl >= 3 ? '¡La tienes en oro! Lo más alto.' : b.lvl ? 'Siguiente: ' + TIER[b.lvl + 1] + '.' : 'Aún no la tienes.') : esc(b.d) + '. ' + (b.on ? '' : 'Aún no la tienes.') + ' Medalla ' + RAR[b.rar].toLowerCase() + '.') + '</p>' + tiers + prog +
+      '<p class="t">' + (nueva ? '<b>' + esc(insNom(b)) + '</b>. ' + (medF(b, b.lvl) ? 'Te regalamos <b>' + fTxt(medF(b, b.lvl)) + '</b>. ' : '') : '') + (b.tiers ? (b.lvl >= 3 ? '¡La tienes en oro! Lo más alto.' : b.lvl ? 'Siguiente: ' + TIER[b.lvl + 1] + '.' : 'Aún no la tienes.') : esc(b.d) + '. ' + (b.on ? '' : 'Aún no la tienes.') + ' Medalla ' + RAR[b.rar].toLowerCase() + '.' + (medF(b) && !nueva ? ' Da ' + fTxt(medF(b)) + '.' : '')) + '</p>' + tiers + prog +
       (b.on ? '<div class="btn" data-act="ins-share" data-id="' + b.id + '" role="button" tabindex="0">Compartir en mis historias</div>' : '') + '<div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div></div>');
   }
   // avisa cada medalla nueva o que sube de nivel (la primera vez solo guarda las que ya tenía)
@@ -5120,4 +5133,8 @@ var M77LOGO = {
 
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+<script>/* se actualiza sola: si publicamos una versión nueva, la carga al volver a la app (nunca con una hoja abierta o escribiendo) */
+window.M77BUILD='1faca3ae6020';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+function chk(){if(busy||document.hidden)return;busy=1;fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.v&&j.v!==window.M77BUILD&&libre()){var k='m77upd';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){busy=0})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,8000)})();</script>
 </body></html>
