@@ -3671,7 +3671,7 @@ var M77LOGO = {
     if (!r) return;
     if (r.cfg) { S.cfg = r.cfg; LEVELS = S.cfg.levels; setupStamps(); }
     if (r.open !== undefined) S.open = r.open;
-    ;
+    ; // sin sesión: ignora respuestas que llegaron tarde
     if (APP !== 'cliente' && r.staff) {
       S.staff = r.staff; S.admin = true;
       ['kpi', 'log', 'turns', 'wins', 'photos', 'winsToday', 'capDay', 'ia', 'vapid', 'costos', 'costosCfg', 'backup', 'today', 'alerts', 'cfgFull', 'undo', 'ig'].forEach(function (k) { if (r[k] !== undefined) S[k] = r[k]; });
@@ -4727,10 +4727,12 @@ var M77LOGO = {
       '<div class="btn" data-act="salir-c-go" role="button" tabindex="0">Cerrar sesión</div>' + CLOSE('Cancelar') + '</div>');
   }
   function salirClienteGo() {
-    function fin() { LOC.t = null; LOC.snap = null; bioOff('c'); Object.assign(S, emptyMe()); save(); closeOv(); go('registro'); toast('Cerraste sesión. Tus sellos quedan guardados.'); }
-    if (!S.push) return fin();
-    var sbp = pushOk() ? navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription(); }).catch(function () { return null; }) : Promise.resolve(null);
-    sbp.then(function (sb) { if (sb) sb.unsubscribe().catch(function () { });  }).then(fin, fin);
+    // primero cierra la sesión aquí (al instante); luego, de fondo, apaga los avisos con el código viejo
+    var t0 = LOC.t, push = S.push;
+    LOC.t = null; LOC.snap = null; bioOff('c'); Object.assign(S, emptyMe()); save(); closeOv(); go('registro'); toast('Cerraste sesión. Tus sellos quedan guardados.');
+    if (!push || !t0) return;
+    try {  } catch (e) { }
+    if (pushOk()) navigator.serviceWorker.getRegistration().then(function (r) { return r && r.pushManager.getSubscription(); }).then(function (sb) { if (sb) sb.unsubscribe(); }).catch(function () { });
   }
 
   /* ---------- (37) mis fotos: permisos y eliminar ---------- */
