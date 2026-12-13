@@ -1162,6 +1162,32 @@ body .fin .e2 i{font-size:10px;line-height:1.2;margin-top:3px;white-space:normal
 .podio .vac{opacity:.55}
 .podio .me b{color:#B4553A}
 .rkyo{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F6EEDF;font:600 13px/1.4 'DM Sans',sans-serif;color:#072E43}
+.rankx .rksw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F0E3CC}
+.rankx .rksw .t{flex:1;min-width:0}
+.rankx .rksw b{display:block;font:700 15px 'DM Sans';color:#072E43}
+.rankx .rksw em{display:block;font:500 12px/1.35 'DM Sans';color:#6A7C86;font-style:normal;margin-top:2px}
+/* concurso de fotos sencillo (13-dic-2026): una tarjeta debajo de las fichas */
+#s-fotos .fcon{margin-top:26px}
+#s-fotos .fcon .sh2+.fgrid,#s-fotos .fcon .fcard+.sh2{margin-top:22px}
+#s-fotos .fcon[hidden]{display:none}
+#s-fotos .fcard{padding:16px;border-radius:24px;background:linear-gradient(150deg,#0B3A55,#072E43);color:#fff;box-shadow:0 14px 30px -18px rgba(7,46,67,.7)}
+#s-fotos .fcard small{display:block;font:700 10.5px 'DM Sans',sans-serif;letter-spacing:.08em;color:#F0A07E}
+#s-fotos .fcard .ftema{display:block;margin-top:4px;font:700 21px/1.2 'Josefin Sans','DM Sans',sans-serif;color:#fff}
+#s-fotos .fcpz{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(120deg,#FFE9A6,#F4C95D);color:#5E3D00;font:500 13.5px/1.35 'DM Sans',sans-serif}
+#s-fotos .fcpz svg{flex:none}
+#s-fotos .fcpz b{font-weight:700}
+#s-fotos .fcd{display:block;margin:10px 0 12px;font:600 12px 'DM Sans',sans-serif;font-style:normal;color:#BFD3DE}
+#s-fotos .fcme{display:flex;align-items:center;gap:12px;margin:2px 0 12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.08)}
+#s-fotos .fcme img{flex:none;width:56px;height:56px;border-radius:12px;object-fit:cover}
+#s-fotos .fcme b{display:block;font:700 15px 'DM Sans',sans-serif;color:#fff}
+#s-fotos .fcme span{display:block;margin-top:2px;font:500 12.5px/1.35 'DM Sans',sans-serif;color:#D6E6EE}
+#s-fotos .fcard .btn{margin-top:0}
+#s-fotos .fcard .fwa{background:linear-gradient(180deg,#3FD07A,#25A85A);box-shadow:0 8px 18px -8px rgba(37,168,90,.8)}
+#s-fotos .fnote{margin:10px 0 0;font:500 12px/1.4 'DM Sans',sans-serif;color:#BFD3DE}
+#s-fotos .fmore{display:inline-block;margin-top:10px;font:700 12.5px 'DM Sans',sans-serif;color:#F0A07E;text-decoration:underline;cursor:pointer}
+#s-fotos .fgrid .votes{display:inline-flex;align-items:center;gap:4px}
+#s-fotos .fgrid .vbtn{cursor:pointer;opacity:.6}
+#s-fotos .fgrid .vbtn.on{opacity:1;color:#FF8A6B}
 
 </style>
 </head><body>
@@ -4335,6 +4361,8 @@ var M77LOGO = {
   }
   /* ---------- Fotos del mes ---------- */
   var HEART = '', FOTO = '';
+  /* concurso de fotos sencillo (Fabricio 13-dic-2026): las fichas siempre arriba y, debajo, una sola tarjeta del concurso.
+     Solo gana la más votada; el cliente pide votos a sus amigos y, para votar, ellos se registran en la app */
 
   /* ---------- Regalar ---------- */
   
@@ -5289,7 +5317,7 @@ var M77LOGO = {
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 <script>/* se actualiza sola: si publicamos una versión nueva, la carga al volver a la app (nunca con una hoja abierta o escribiendo) */
-window.M77BUILD='894d22fe9061';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+window.M77BUILD='030f4aa4fa26';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function chk(){if(busy||document.hidden)return;busy=1;fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.v&&j.v!==window.M77BUILD&&libre()){var k='m77upd';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){busy=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,8000)})();</script>
 </body></html>
