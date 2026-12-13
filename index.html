@@ -1127,6 +1127,41 @@ body .fin .e2 i{font-size:10px;line-height:1.2;margin-top:3px;white-space:normal
 .gcfg.off{opacity:.75}
 .kver{margin-top:16px;text-align:center}.kver small{display:block;font:700 10.5px 'DM Sans';letter-spacing:1.2px;text-transform:uppercase;color:#8A949A;margin-bottom:6px}
 .kver div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.kver span{font:600 12px 'DM Sans';color:#072E43;background:#FFF1DE;border:1px solid #F1D9C4;border-radius:999px;padding:5px 10px}
+/* ranking del mes con psicología (13-dic-2026): tarjeta en Inicio, cuenta regresiva y podio */
+#s-inicio .rkhome{margin:14px 0 0;padding:14px 16px;border-radius:24px;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0B3A55,#072E43);color:#fff;box-shadow:0 12px 30px -16px rgba(7,46,67,.6);cursor:pointer}
+#s-inicio .rkhome[hidden]{display:none}
+.rkhome .rkp{flex:none;width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#FFE9A6,#E9B84A);color:#5E3D00;box-shadow:0 0 0 4px rgba(255,233,166,.25)}
+.rkhome .rkp small{font:700 9px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.rkhome .rkp b{font:700 24px/1 'Josefin Sans','DM Sans',sans-serif}
+.rkhome .t{flex:1;min-width:0}
+.rkhome p{margin:0;font:500 13.5px/1.4 'DM Sans',sans-serif;color:#D6E6EE}
+.rkhome p b{color:#fff}
+.rkhome .rkcd{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:999px;background:#FFE9A6;color:#5E3D00;font:600 12px/1.3 'DM Sans',sans-serif}
+.rkhome .rkcd svg{flex:none}
+.rkh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rkh em{font:700 11.5px 'DM Sans',sans-serif;font-style:normal;color:#B4553A;background:#FCE6DC;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.rkpz{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin:12px 0 6px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#FFE9A6,#F4C95D 55%,#E9B84A);color:#5E3D00;box-shadow:0 10px 22px -12px rgba(160,110,10,.7)}
+.rkpz small{display:block;font:700 10.5px 'DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.rkpz b{display:block;font:700 19px/1.2 'Josefin Sans','DM Sans',sans-serif}
+.rkpz svg{flex:none}
+.rkpz .sh{position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:rkshine 3.2s ease-in-out infinite}
+@keyframes rkshine{0%,55%{left:-40%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.rkpz .sh{animation:none;display:none}}
+.podio{display:flex;align-items:flex-end;gap:8px;margin:14px 0 6px}
+.podio .pd{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.podio .md{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 16px 'DM Sans',sans-serif;color:#072E43;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.podio .p1 .md{width:50px;height:50px;font-size:20px;background:linear-gradient(160deg,#FFE9A6,#E9B84A);color:#5E3D00}
+.podio .p2 .md{background:linear-gradient(160deg,#F2F4F6,#C3CBD2)}
+.podio .p3 .md{background:linear-gradient(160deg,#F6D2B5,#C98A5A);color:#4A2810}
+.podio b{display:block;max-width:100%;margin-top:6px;font:700 13px 'DM Sans',sans-serif;color:#072E43;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podio span{font:600 11.5px 'DM Sans',sans-serif;color:#6A7C86}
+.podio .bs{width:100%;margin-top:6px;border-radius:12px 12px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font:700 13px 'DM Sans',sans-serif;color:#fff}
+.podio .p1 .bs{height:64px;background:linear-gradient(180deg,#E9B84A,#C9922B)}
+.podio .p2 .bs{height:46px;background:linear-gradient(180deg,#B9C3CB,#8F9BA5)}
+.podio .p3 .bs{height:34px;background:linear-gradient(180deg,#C98A5A,#A26535)}
+.podio .vac{opacity:.55}
+.podio .me b{color:#B4553A}
+.rkyo{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F6EEDF;font:600 13px/1.4 'DM Sans',sans-serif;color:#072E43}
 
 </style>
 </head><body>
@@ -3938,6 +3973,8 @@ var M77LOGO = {
     var o = sheet('ov-qr', '<div class="cofo"><div class="chest big shake">' + CHEST + '</div><h2>Abriendo tu cofre…</h2></div>'), t0 = Date.now();
     
   }
+  
+  /* ---------- ranking del mes en Inicio: tu puesto, cuánto te falta para subir y la cuenta regresiva ---------- */
 
   /* insignias premium: medallas de bronce, plata y oro con progreso, y especiales por rareza */
   var INS_IC = {
@@ -4344,6 +4381,7 @@ var M77LOGO = {
     if (!X('fotoMes')) { var cz = $('.concurso', s); if (cz) cz.hidden = true; }
     if (ph) ph.hidden = !S.photos.length;
     if (!X('album')) { var sa = $('.stadm', s); if (sa) sa.hidden = true; }
+    ; // el ranking del mes va debajo de la lista de clientes desde el primer dibujo
       renderIgAdm(s);
     var gear = $('.rb', s);
     if (gear && (APP === 'admin' || APP === 'personal')) { gear.hidden = false; gear.className = 'rb navy salir'; gear.setAttribute('aria-label', 'Salir'); gear.innerHTML = 'Salir'; }
@@ -4375,7 +4413,7 @@ var M77LOGO = {
     if (c.contains('whob')) return P ? 'caja' : 'hoy';
     if (c.contains('sell') || c.contains('gcards') || c.contains('facsim')) return 'caja'; // simulador de facturas a la vista en Caja (Fabricio prueba las apps)
     if (c.contains('dobx')) return 'hoy';
-    if (c.contains('rankx')) return 'clientes';
+    if (c.contains('rankx') || c.contains('retx')) return 'clientes';
     if (c.contains('sala') || c.contains('wins')) return 'caja';
     if (P) return 'nada';
     if (c.contains('today') || c.contains('kp') || c.contains('claims') || c.contains('proofs') || x === secs[0]) return 'hoy';
@@ -5074,7 +5112,7 @@ var M77LOGO = {
     if (act === 'reto-ask') return retoAsk(t.getAttribute('data-id'));
     if (act === 'reto-go') return retoGo(t.getAttribute('data-id'));
 
-    if (act === 'ret-edit') { S.retOpen = 1; S.retEd = null; S.rkEd = null; S.retForce = 1; return renderPanel(); }
+    if (act === 'ret-edit') { S.retOpen = 1; S.retEd = null; S.rkEd = null; S.retForce = 1; renderPanel(); var rx = $('.retx'); if (rx && rx.scrollIntoView) rx.scrollIntoView({ behavior: 'smooth', block: 'center' }); var pz = $('#rk-pz'); if (pz) try { pz.focus({ preventScroll: true }); } catch (e) { } return; }
     if (act === 'ret-cancel') { S.retOpen = 0; S.retEd = null; S.rkEd = null; return renderPanel(); }
     
     if (act === 'ret-add') { var ra; if (ra.length >= 6) return toast('Máximo 6 retos.'); ra.push({ t: '', how: '', n: 1, p: 'f', on: true }); S.retForce = 1; return renderPanel(); }
@@ -5251,7 +5289,7 @@ var M77LOGO = {
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 <script>/* se actualiza sola: si publicamos una versión nueva, la carga al volver a la app (nunca con una hoja abierta o escribiendo) */
-window.M77BUILD='a254736a16fd';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+window.M77BUILD='894d22fe9061';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function chk(){if(busy||document.hidden)return;busy=1;fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.v&&j.v!==window.M77BUILD&&libre()){var k='m77upd';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){busy=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,8000)})();</script>
 </body></html>
