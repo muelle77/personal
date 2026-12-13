@@ -1094,6 +1094,40 @@ body .fin .e2 em{font-size:11.5px;line-height:1.2;margin-top:2px;color:#D3E0E7;o
 body .fin .e2 i{font-size:10px;line-height:1.2;margin-top:3px;white-space:normal;overflow-wrap:anywhere}
 @media (max-width:340px){body .fin .earn2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* llave de respaldo en «Tu cuenta» (13-dic-2026) */
+.llv{margin-top:12px;padding:14px;border-radius:16px;background:#FFF6EC;border:1px solid #F1D9C4}.llv.on{background:#F2F8F4;border-color:#CFE6D8}
+.llv .lh{display:flex;align-items:center;justify-content:space-between;gap:8px}.llv .lh b{display:flex;align-items:center;gap:6px;font:700 15px 'Josefin Sans';color:#072E43}
+.llv .lh span{font:700 11.5px 'DM Sans';color:#fff;background:#DC795A;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.llv p{margin:6px 0 8px;font:500 12.5px/1.45 'DM Sans';color:#5D6F79}.llv .mini{display:block;margin-top:8px}.llv .btn{margin-top:10px}
+/* caja: el botón «Buscar» nunca se sale de la tarjeta */
+.row:has(#cx-q){display:flex;gap:8px;align-items:stretch}.row:has(#cx-q)>.field{flex:1 1 auto;min-width:0}.row:has(#cx-q)>.btn{flex:0 0 auto;width:auto;margin:0;padding:0 16px}
+.btn.ghost2{color:#072E43}
+.llv .field{width:100%;box-sizing:border-box;outline:none}
+.vfil{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.vfil span{font:700 12px 'DM Sans';color:#3D5866;background:#F3ECDF;border-radius:999px;padding:6px 11px;cursor:pointer}.vfil span.on{background:#072E43;color:#fff}
+.advids .sr .vstar{font-size:20px;line-height:1;color:#D9CDB8;cursor:pointer;padding:4px 8px 4px 0}.advids .sr .vstar.on{color:#E2A93B}
+/* Ajustes del programa en tarjetas */
+.cfg details.cs{margin-top:10px;border-radius:18px;background:rgba(255,255,255,.75);border:1px solid #EDE0C9;box-shadow:0 6px 14px -10px rgba(7,46,67,.35);overflow:hidden}
+.cfg details.cs[open]{background:#FFFCF6;border-color:#E3CFAF}
+.cfg details.cs>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
+.cfg details.cs>summary::-webkit-details-marker{display:none}
+.cfg details.cs>summary:after{content:'';margin-left:auto;flex:none;width:9px;height:9px;border-right:2.2px solid #6A7C86;border-bottom:2.2px solid #6A7C86;transform:rotate(45deg);transition:transform .2s}
+.cfg details.cs[open]>summary:after{transform:rotate(-135deg)}
+.cfg .cs .ci{flex:none;width:38px;height:38px;border-radius:12px;background:#F3ECDF;display:grid;place-items:center;font-size:19px}
+.cfg .cs .ct{min-width:0}.cfg .cs .ct b{display:block;font:700 15px 'Josefin Sans';color:#072E43}.cfg .cs .ct small{display:block;font:500 12px/1.3 'DM Sans';color:#6A7C86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfg .cs .cb{padding:0 14px 16px;border-top:1px solid #F1E6D3}
+.cfg .cs .cb>h3:first-child{margin-top:14px}
+/* sorpresas del cofre */
+.kit{margin-top:10px;padding:12px;border-radius:16px;background:#FFF;border:1px solid #EDE0C9}.kit.off{background:#F7F3EC}.kit.off .field{opacity:.6}
+.kit .kh{display:flex;align-items:center;gap:10px}.kit .kh .field{flex:1;min-width:0}
+.ksw{flex:none;width:50px;height:30px;border-radius:999px;background:#CFC6B8;position:relative;cursor:pointer;transition:background .2s}.ksw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.ksw.on{background:#2F8A65}.ksw.on i{left:23px}.ksw.fx{width:auto;height:auto;padding:6px 10px;font:700 11px 'DM Sans';color:#fff;cursor:default}
+.kit .kf{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:600 11.5px 'DM Sans';color:#3F8F6B}.kit.off .kf{color:#8A949A}
+.kit .kdel{color:#B4472C;cursor:pointer;font-weight:700}
+.kit select.field{appearance:none;-webkit-appearance:none}
+.gcfg.off{opacity:.75}
+.kver{margin-top:16px;text-align:center}.kver small{display:block;font:700 10.5px 'DM Sans';letter-spacing:1.2px;text-transform:uppercase;color:#8A949A;margin-bottom:6px}
+.kver div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.kver span{font:600 12px 'DM Sans';color:#072E43;background:#FFF1DE;border:1px solid #F1D9C4;border-radius:999px;padding:5px 10px}
+
 </style>
 </head><body>
 <div id="stage"><div id="app">
@@ -3898,7 +3932,7 @@ var M77LOGO = {
   
   /* ---------- que la app enganche: cofre sorpresa, misión del mes, club VIP e insignias ---------- */
   var CHEST = '<svg viewBox="0 0 64 56" width="64" height="56"><path d="M6 24h52v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#C9822B"/><path d="M6 24c0-12 8-20 26-20s26 8 26 20z" fill="#E3A23F"/><path d="M6 24h52v6H6z" fill="#8A5518"/><rect x="27" y="22" width="10" height="13" rx="2" fill="#FFE29A" stroke="#8A5518" stroke-width="2"/><path d="M14 8v46M50 8v46" stroke="#8A5518" stroke-width="3" opacity=".5"/></svg>';
-  
+
   function cofreOpen() {
     var id = (S.cofres || [])[0]; if (!id) return;
     var o = sheet('ov-qr', '<div class="cofo"><div class="chest big shake">' + CHEST + '</div><h2>Abriendo tu cofre…</h2></div>'), t0 = Date.now();
@@ -4070,6 +4104,46 @@ var M77LOGO = {
   function sellosDe(monto) { var t = S.cfg.tiers; if (!tiersOn()) return 1; return Math.max(1, Math.min(t.max || 3, Math.floor((monto + 0.001) / t.paso))); }
   // «Cómo ganar sellos»: tabla de valores de la factura (motiva a consumir un poco más para llegar al siguiente sello)
 
+  /* ---------- cambio de número seguro (13-dic-2026): llave de respaldo, cambiar mi número, perdí mi celular ---------- */
+  
+  function llaveGo() {
+    var m = ($('#ll-mail') || {}).value || '', c = ($('#ll-ced') || {}).disabled ? '' : (($('#ll-ced') || {}).value || '');
+    
+  }
+  function telMask(el) { el.addEventListener('input', function () { el.value = el.value.replace(/\D/g, '').slice(0, 10); }); }
+  function openNum() {
+    var o = sheet('ov-qr', '<div class="cfg"><h2>Cambiar mi número</h2><p class="t">Tus sellos, fichas y premios pasan al número nuevo. Desde ahí entras con «Ya tengo cuenta». Solo puedes cambiarlo 1 vez cada 30 días.</p>' +
+      '<h3>NÚMERO NUEVO</h3><input class="field" id="nm-a" inputmode="numeric" maxlength="10" placeholder="09…">' +
+      '<h3>REPÍTELO</h3><input class="field" id="nm-b" inputmode="numeric" maxlength="10" placeholder="09…">' + errBox('nm-err') +
+      '<div class="btn" data-act="num-go" role="button" tabindex="0">Cambiar mi número</div>' + CLOSE('Cancelar') + '</div>');
+    telMask($('#nm-a', o)); telMask($('#nm-b', o));
+  }
+  function numGo() {
+    
+  }
+  var PERDI = {};
+  function openPerdi() {
+    PERDI = {};
+    var o = sheet('ov-qr', '<div class="cfg"><h2>Perdí mi celular</h2><p class="t">Pasa tu cuenta a tu número nuevo. Tus sellos, fichas y premios se van contigo y el celular perdido queda fuera.</p>' +
+      '<h3>TU NÚMERO ANTERIOR</h3><input class="field" id="pd-old" inputmode="numeric" maxlength="10" placeholder="09…">' +
+      '<h3>FECHA DE NACIMIENTO</h3><input class="field" id="pd-nac" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa">' +
+      '<h3>TU NÚMERO NUEVO</h3><input class="field" id="pd-new" inputmode="numeric" maxlength="10" placeholder="09…">' + errBox('pd-err') +
+      '<div class="btn" data-act="perdi-ver" role="button" tabindex="0">Seguir</div>' + CLOSE('Cancelar') + '</div>');
+    telMask($('#pd-old', o)); telMask($('#pd-new', o));
+    var nac = $('#pd-nac', o); nac.addEventListener('input', function () { var v = nac.value.replace(/\D/g, '').slice(0, 8); nac.value = v.length > 4 ? v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4) : v.length > 2 ? v.slice(0, 2) + '/' + v.slice(2) : v; });
+  }
+  
+  function perdiVer() {
+    PERDI = { viejo: $('#pd-old').value, nac: $('#pd-nac').value, nuevo: $('#pd-new').value };
+    if (!/^09\d{8}$/.test(PERDI.nuevo)) return showErr('pd-err')({ error: 'Escribe tu número nuevo de 10 dígitos (09…).' });
+    
+  }
+
+  function perdiAct(act) {
+    if (act === 'perdi-ver') return perdiVer();
+
+  }
+  
   // botón «Instalar»: en Android/Chrome abre el aviso de instalación del propio teléfono; en iPhone muestra los pasos
   var INST = null, INST_BACK = false;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INST = e; });
@@ -4519,13 +4593,14 @@ var M77LOGO = {
   // while the client plays, staff count each chance and record any prize won
   function winsToday() { return S.winsToday || 0; }
 
+  function vidReq() { return !socio() && S.cfg.videoMesero !== false; }
   function turnPanel(t) {
     var left = t.n - t.used, cap = t.cap;
     return '<div class="tp"><p class="capl">Premios entregados hoy: <b>' + winsToday() + ' de ' + S.cfg.capDay + '</b>' + (cap ? '<br><span>' + esc(cap) + '. Si acierta, juega solo por diversión.</span>' : '') + '</p>' +
       vidPanel(t) + '<div class="btn ghost2" data-act="turn-try" data-tid="' + esc(t.id) + '" role="button" tabindex="0">Usó 1 oportunidad (quedan ' + left + ')</div>' +
       S.cfg.games.filter(function (g) { return g.on; }).map(function (g) {
         var p = g.adult && !t.adult ? g.prizeMinor : g.prize;
-        return '<div class="gwin' + (cap || !t.vid ? ' dis' : '') + '" data-act="turn-win" data-tid="' + esc(t.id) + '" data-id="' + g.id + '" role="button" tabindex="0"><span>' + esc(g.name) + '</span><b>Ganó: ' + esc(p) + '</b></div>';
+        return '<div class="gwin' + (cap || (!t.vid && vidReq()) ? ' dis' : '') + '" data-act="turn-win" data-tid="' + esc(t.id) + '" data-id="' + g.id + '" role="button" tabindex="0"><span>' + esc(g.name) + '</span><b>Ganó: ' + esc(p) + '</b></div>';
       }).join('') + '</div>';
   }
   function turnTry(tid) {
@@ -4561,7 +4636,7 @@ var M77LOGO = {
   function turnWin(tid, gid) {
     var t = S.turns.filter(function (x) { return x.id === tid; })[0]; if (!t) return;
     if (t.cap) return toast(esc(t.cap) + '. Si acierta, juega solo por diversión.');
-    if (!t.vid) return toast('Primero graba el video del turno. Sin video no se puede registrar el premio.');
+    if (!t.vid && vidReq()) return toast('Primero graba el video del turno. Sin video no se puede registrar el premio.');
     callS('turnoGano', { id: tid, juego: gid }).then(function (r) {
       if (!r.ok) return;
       renderPanel(); toast('Registrado: ' + esc(t.who) + ' ganó ' + esc(r.premio) + '. Entrégalo ahora.' + (r.fin ? ' Turno terminado.' : ''));
@@ -4569,13 +4644,14 @@ var M77LOGO = {
   }
   function vidPanel(t) {
     var v = t.vid;
-    if (!v) return '<label class="vrec" for="t-vid-' + esc(t.id) + '">' + line(P_SNAP, '#fff', 18, 2.2) + 'Grabar el turno</label><input type="file" class="t-vid" id="t-vid-' + esc(t.id) + '" data-tid="' + esc(t.id) + '" accept="video/*" capture="environment" hidden>' +
-      '<p class="capl">Pon el celular en el soporte frente al juego y graba todo el turno. <b>Sin video no se registran premios.</b></p>';
-    return '<div class="vok" data-act="vid-see" data-id="' + esc(v.id) + '" role="button" tabindex="0">' + line(P_CHECK, '#3F8F6B', 16, 2.8) + '<span>Video del turno guardado<em>' + (t.ads ? 'El cliente aceptó usarlo en publicidad' : !t.adult ? 'Menor de edad: solo para control' : 'Sin permiso de publicidad: solo para control') + '</em></span><b>Ver</b></div>';
+    if (!v) return '<label class="vrec" for="t-vid-' + esc(t.id) + '">' + line(P_SNAP, '#fff', 18, 2.2) + (vidReq() ? 'Grabar el turno' : 'Grabar el turno (opcional)') + '</label><input type="file" class="t-vid" id="t-vid-' + esc(t.id) + '" data-tid="' + esc(t.id) + '" accept="video/*" capture="environment" hidden>' +
+      (vidReq() ? '<p class="capl">Pon el celular en el soporte frente al juego y graba todo el turno. <b>Sin video no se registran premios.</b></p>' : '<p class="capl">Como socio puedes registrar premios sin video. Graba solo si el turno sirve para publicidad.</p>');
+    return '<div class="vok" data-act="vid-see" data-id="' + esc(v.id) + '" role="button" tabindex="0">' + line(P_CHECK, '#3F8F6B', 16, 2.8) + '<span>Video del turno guardado<em>' + (!t.adult ? 'Menor de edad: solo para control' : 'Para publicidad, pide permiso al cliente en persona') + '</em></span><b>Ver</b></div>';
   }
   // socios see how often each waiter's clients win; a rate far above the rest raises an alert
 
-  // socios: videos with the client's consent, ready to edit into ads
+  // socios: todos los videos de turnos, con filtros y estrella para los que sirven para publicidad (13-dic-2026)
+  var VF = 'all';
 
   function renderWins(s) {
     var box = $('.wins', s), w = (S.wins || []).filter(function (x) { return !x.off; });
@@ -4709,6 +4785,35 @@ var M77LOGO = {
   // juegos en Ajustes: se pueden agregar y eliminar (los cambios se guardan con «Guardar»)
   var GED = [];
 
+  // sorpresas del cofre (13-dic-2026): cada una con su interruptor; la de 1 ficha siempre queda prendida
+  var KED = [], KTIPO = [['fichas', 'Fichas'], ['sello', 'Sellos'], ['premio', 'Premio en caja']];
+  function kedHtml() {
+    var tot = KED.reduce(function (a, x) { return a + (x.on || x.fijo ? Math.max(0, +x.chance || 0) : 0); }, 0);
+    return KED.map(function (x, i) {
+      var on = x.on || x.fijo, pct = on && tot ? Math.round((+x.chance || 0) * 100 / tot) : 0;
+      return '<div class="kit' + (on ? '' : ' off') + '"><div class="kh"><input class="field" id="k-n' + i + '" maxlength="40" placeholder="Nombre, ej. Postre gratis" value="' + esc(x.n || '') + '" aria-label="Nombre de la sorpresa ' + (i + 1) + '">' +
+        (x.fijo ? '<span class="ksw on fx" title="Siempre prendida">Siempre</span>' : '<span class="ksw' + (on ? ' on' : '') + '" data-act="k-sw" data-i="' + i + '" role="switch" aria-checked="' + on + '" tabindex="0"><i></i></span>') + '</div>' +
+        '<div class="row2" style="grid-template-columns:1.3fr 1fr;margin-top:6px"><div><label class="mini" for="k-t' + i + '">Tipo</label>' + (x.fijo ? '<input class="field" value="Fichas" disabled id="k-t' + i + '">' : '<select class="field" id="k-t' + i + '" data-k="tipo">' + KTIPO.map(function (t) { return '<option value="' + t[0] + '"' + (x.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select>') + '</div>' +
+        (x.tipo === 'premio' ? '<div><label class="mini" for="k-c' + i + '">Te cuesta</label><div class="pre"><span>$</span><input class="field" id="k-c' + i + '" inputmode="decimal" value="' + (x.costo || 0) + '"></div></div>' : '<div><label class="mini" for="k-v' + i + '">Cuántos</label><input class="field" id="k-v' + i + '" inputmode="numeric" value="' + (x.v || 1) + '"></div>') + '</div>' +
+        '<div class="row2" style="margin-top:6px"><div><label class="mini" for="k-p' + i + '">Sale de cada 100</label><input class="field" id="k-p' + i + '" inputmode="numeric" value="' + (x.chance || 0) + '"></div><div><label class="mini" for="k-m' + i + '">Máximo al mes</label><input class="field" id="k-m' + i + '" inputmode="numeric" placeholder="Sin tope" value="' + (+x.max ? x.max : '') + '"' + (x.tipo === 'fichas' ? ' disabled' : '') + '></div></div>' +
+        '<div class="kf"><span>' + (on ? 'Hoy sale ' + pct + ' de cada 100 cofres' : 'Apagada: no sale') + '</span>' + (x.fijo ? '' : '<span data-act="k-del" data-i="' + i + '" role="button" tabindex="0" class="kdel">Eliminar</span>') + '</div></div>';
+    }).join('') + (KED.length < 8 ? '<div class="btn ghost" data-act="k-add" role="button" tabindex="0" style="margin-top:8px">+ Agregar sorpresa</div>' : '') +
+      '<p class="hint" id="k-avg">' + kedAvg() + '</p>';
+  }
+  function kedAvg() {
+    var tot = 0, c = 0; KED.forEach(function (x) { if (!(x.on || x.fijo)) return; var w = Math.max(0, +x.chance || 0); tot += w; if (x.tipo === 'premio') c += w * (+String(x.costo).replace(',', '.') || 0); });
+    return 'Cada cofre te cuesta en promedio <b>' + money(tot ? c / tot : 0) + '</b> (sin contar fichas y sellos). Las sorpresas con costo dejan de salir al llegar a su máximo, al tope del mes o al tope de Control de costos; entonces sale +1 ficha.';
+  }
+  function kedLeer() {
+    function v(id) { var e = $('#' + id); return e ? (e.value || '').trim() : ''; }
+    return KED.map(function (x, i) {
+      var tipo = x.fijo ? 'fichas' : (v('k-t' + i) || x.tipo);
+      return Object.assign({}, x, { n: v('k-n' + i), tipo: tipo, v: tipo === 'premio' ? 1 : (+v('k-v' + i) || x.v || 1), costo: tipo === 'premio' ? (v('k-c' + i) || x.costo || 0) : 0, chance: v('k-p' + i), max: tipo === 'fichas' ? 0 : (+v('k-m' + i) || 0) });
+    });
+  }
+  
+  // Ajustes del programa en tarjetas (13-dic-2026): cada tema en su tarjeta cerrada con un resumen; se abre una a la vez
+
   /* ====================== Ideas de La Herencia (6-dic-2026) ====================== */
 
   function errBox(id) { return '<div class="err" id="' + id + '" hidden style="margin-top:10px;font:600 12.5px DM Sans;color:#B4553A"></div>'; }
@@ -4726,7 +4831,7 @@ var M77LOGO = {
       '<p><b>Quién cuida tus datos.</b> Muelle 77 (restaurante), responsable del club de clientes. Contacto: WhatsApp ' + esc(fmtTel(wa)) + '.</p>' +
       '<p><b>Qué datos pedimos.</b> Tu nombre, celular y fecha de nacimiento. Si usas esas opciones, también tu usuario de Instagram o TikTok, las fotos que subes, el video de tu turno de juegos y el número y valor de tus facturas.</p>' +
       '<p><b>Para qué.</b> Para llevar tus sellos, premios y fichas, reconocerte en caja, darte tu regalo de cumpleaños, organizar el concurso de fotos, mostrar el ranking del mes (solo tu nombre y la inicial de tu apellido; puedes salir de él en Sellos) y evitar trampas. No vendemos ni compartimos tus datos con nadie.</p>' +
-      '<p><b>Fotos y videos.</b> Tu foto solo sale en el concurso de la app si lo aceptas. Solo la usamos en redes o publicidad si das ese permiso aparte, y puedes quitarlo cuando quieras.</p>' +
+      '<p><b>Fotos y videos.</b> Tu foto solo sale en el concurso de la app si lo aceptas. Solo la usamos en redes o publicidad si das ese permiso aparte, y puedes quitarlo cuando quieras. Los turnos de la Sala de Juegos se pueden grabar para comprobar los premios; esos videos solo se usan en publicidad si te pedimos permiso en persona, y los que no tienen premio se borran a los 60 días.</p>' +
       '<p><b>Dónde se guardan.</b> En la cuenta de Google del Muelle 77 (Hojas y Drive). Solo los socios ven todo; los meseros ven lo necesario para atenderte en caja. Los guardamos mientras tengas tu cuenta.</p>' +
       '<p><b>Tus derechos.</b> Puedes ver, corregir o eliminar tus datos, quitar permisos o darte de baja desde <b>Tu cuenta</b> en la app, o escribiendo al WhatsApp del Muelle. Respondemos en máximo 15 días. Así lo dice la Ley Orgánica de Protección de Datos Personales del Ecuador.</p>' +
       '<p><b>Menores de edad.</b> Si tienes menos de 15 años, regístrate con permiso de tu mamá, papá o representante.</p></div>';
@@ -4824,7 +4929,7 @@ var M77LOGO = {
     box.innerHTML = '<div class="h"><div class="h2" style="font-size:16px">Lo de hoy</div><span class="chip c2" style="pointer-events:none">' + tot + '</span></div>' +
       (it.length ? '<div class="tdl">' + it.map(function (x) { return '<span class="tdi" data-act="today-go" data-k="' + x[0] + '" role="button" tabindex="0"><b>' + T[x[0]] + '</b>' + x[1] + '</span>'; }).join('') + '</div>' : '<p class="tdok">' + line(P_CHECK, '#3E8E6E', 15, 3) + 'Todo al día: nada espera una decisión.</p>') +
       (al.length ? '<div class="alr">' + al.slice(0, S.alTodas ? 40 : 3).map(function (a) {
-        return '<div class="al"><div class="t"><b>' + esc(a.name) + '</b>' + esc(a.t) + '<em>' + esc(a.at) + '</em></div><div class="ac"><span data-act="al-ok" data-id="' + esc(a.id) + '" role="button" tabindex="0">' + (a.k === 'MUESTRA' ? 'Coincide' : 'Visto') + '</span>' + (a.fac ? '<span class="q" data-act="al-quitar" data-ref="' + esc(a.ref) + '" role="button" tabindex="0">Quitar sello</span>' : '') + '</div></div>';
+        return '<div class="al"><div class="t"><b>' + esc(a.name) + '</b>' + esc(a.t) + '<em>' + esc(a.at) + '</em></div><div class="ac">' + (a.k === 'CAMBIO_CEL' ? '<span data-act="cc-ok" data-id="' + esc(a.id) + '" role="button" tabindex="0">Aprobar</span><span class="q" data-act="cc-no" data-id="' + esc(a.id) + '" role="button" tabindex="0">Rechazar</span>' : '<span data-act="al-ok" data-id="' + esc(a.id) + '" role="button" tabindex="0">' + (a.k === 'MUESTRA' ? 'Coincide' : 'Visto') + '</span>') + (a.fac ? '<span class="q" data-act="al-quitar" data-ref="' + esc(a.ref) + '" role="button" tabindex="0">Quitar sello</span>' : '') + '</div></div>';
       }).join('') + (al.length > 3 ? '<span class="alv" data-act="al-todas" role="button" tabindex="0">' + (S.alTodas ? 'Ver menos' : 'Ver todas las alertas (' + al.length + ')') + '</span>' : '') + '</div>' : '');
   }
   function todayGo(k) {
@@ -4891,6 +4996,8 @@ var M77LOGO = {
 
     if (act === 'today-go') return todayGo(t.getAttribute('data-k'));
 
+    if (act === 'cc-ok' || act === 'cc-no') { var ccId = t.getAttribute('data-id'), ccOk = act === 'cc-ok'; return sheet('ov-qr', '<div class="cfg"><h2>' + (ccOk ? '¿Aprobar el cambio de número?' : '¿Rechazar el cambio?') + '</h2><p class="t">' + (ccOk ? 'Hazlo solo si viste su cédula y coincide con el nombre. Su cuenta pasa al número nuevo y el celular anterior queda fuera.' : 'La cuenta sigue con el número anterior.') + '</p><div class="btn" data-act="cc-go" data-id="' + esc(ccId) + '" data-ok="' + (ccOk ? 1 : 0) + '" role="button" tabindex="0">' + (ccOk ? 'Sí, aprobar' : 'Sí, rechazar') + '</div>' + CLOSE('Cancelar') + '</div>'); }
+    
     if (act === 'ra-open') return openAsistido();
     if (act === 'ra-go') return asistidoGo();
     if (act === 'prueba') return pruebaGo();
@@ -4911,6 +5018,11 @@ var M77LOGO = {
 
     if (act === 'priv-reg') { e.preventDefault();  }
 
+    if (act === 'llave-go') return llaveGo();
+    if (act === 'num-open') return openNum();
+    if (act === 'num-go') return numGo();
+    if (act === 'perdi-open') return openPerdi();
+    if (/^perdi-/.test(act)) return perdiAct(act);
     if (act === 'salir-c') return salirCliente();
     if (act === 'salir-c-go') return salirClienteGo();
     
@@ -4948,6 +5060,8 @@ var M77LOGO = {
     if (act === 'turn-end') return endTurn(t.getAttribute('data-tid'));
     if (act === 'turn-try') return turnTry(t.getAttribute('data-tid'));
     if (act === 'turn-win') return turnWin(t.getAttribute('data-tid'), +t.getAttribute('data-id'));
+    if (act === 'vf') { VF = t.getAttribute('data-v');  }
+    if (act === 'vstar') { var vs = (S.vids || []).filter(function (x) { return String(x.id) === t.getAttribute('data-id'); })[0]; if (!vs) return; vs.star = !vs.star;   }
     if (act === 'vid-see') { var vid = t.getAttribute('data-id'), vv = (S.vids || []).filter(function (x) { return String(x.id) === vid; })[0] || {}; return sheet('ov-qr', '<h2>Video del turno</h2>' + (vv.who ? '<p class="t">' + esc(vv.who) + ' · ' + esc(vv.date || '') + '</p>' : '') + vidBox(vid) + '<div class="btn ghost" data-act="close" role="button" tabindex="0">Cerrar</div>'); }
 
     if (act === 'win-give') return winGive(t.getAttribute('data-id'));
@@ -4979,6 +5093,9 @@ var M77LOGO = {
       return;
     }
 
+    if (act === 'k-sw') { KED = kedLeer(); var ki = +t.getAttribute('data-i'); KED[ki].on = !KED[ki].on; $('#c-kit').innerHTML = kedHtml(); return; }
+    if (act === 'k-add') { KED = kedLeer(); KED.push({ id: '', n: '', tipo: 'premio', v: 1, chance: 5, costo: 0, max: 0, on: true }); $('#c-kit').innerHTML = kedHtml(); var kl = $('#k-n' + (KED.length - 1)); if (kl) kl.focus(); return; }
+    if (act === 'k-del') { KED = kedLeer(); var kd = +t.getAttribute('data-i'), kn = KED[kd].n || 'esa sorpresa'; KED.splice(kd, 1); $('#c-kit').innerHTML = kedHtml(); return toast('Quitaste ' + esc(kn) + '. Toca «Guardar cambios» para confirmar.'); }
     if (act === 'game-add') {  GED.push({ id: 0, name: '', how: '', prize: '', prizeMinor: '', adult: false, on: true });  var gl = $('#c-gn' + (GED.length - 1)); if (gl) gl.focus(); return; }
     if (act === 'game-del') {  var gi = +t.getAttribute('data-i'), gn = GED[gi].name || 'este juego'; GED.splice(gi, 1);  return toast('Quitaste ' + gn + '. Toca «Guardar» para confirmar.'); }
 
@@ -5134,7 +5251,7 @@ var M77LOGO = {
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 <script>/* se actualiza sola: si publicamos una versión nueva, la carga al volver a la app (nunca con una hoja abierta o escribiendo) */
-window.M77BUILD='1faca3ae6020';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+window.M77BUILD='a254736a16fd';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function chk(){if(busy||document.hidden)return;busy=1;fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.v&&j.v!==window.M77BUILD&&libre()){var k='m77upd';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){busy=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,8000)})();</script>
 </body></html>
