@@ -1188,6 +1188,22 @@ body .fin .e2 i{font-size:10px;line-height:1.2;margin-top:3px;white-space:normal
 #s-fotos .fgrid .votes{display:inline-flex;align-items:center;gap:4px}
 #s-fotos .fgrid .vbtn{cursor:pointer;opacity:.6}
 #s-fotos .fgrid .vbtn.on{opacity:1;color:#FF8A6B}
+/* 13-dic-2026: tarjeta corta de la foto cuando ya conectó su Instagram */
+#s-fotos .fcomp,.fcomp{margin-top:12px;padding:14px 16px}.fcomp b{display:block;font:600 16px/1.3 'Josefin Sans';color:#072E43}.fcomp.ok b{color:#3E8E6E}.fcomp span{display:block;font:500 12.5px/1.45 'DM Sans';color:#6A7C86;margin-top:4px}.fcomp .flink{color:#C8553D;font-weight:700;margin-top:8px;cursor:pointer}
+/* 13-dic-2026: felicitación de cumpleaños al abrir la app */
+.bdv small{display:block;font:700 11px/1 'DM Sans';letter-spacing:2px;color:#C8553D;margin-top:4px}.bdv h2{margin:6px 0 10px}
+.bdcake{font-size:64px;line-height:1;animation:cofshake .6s ease-in-out 3}
+.bdgift{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FFE7A3,#F5C04A);border-radius:999px;padding:10px 18px;margin:2px 0 6px;box-shadow:0 6px 18px rgba(214,154,30,.35)}
+.bdgift b{font:700 20px 'Josefin Sans';color:#5A3D00}.bdgift span{font:600 13px 'DM Sans';color:#7A5200}
+/* 13-dic-2026: Guardar por tarjeta y Deshacer pequeño centrado */
+.cfg .cs-save{margin-top:14px}.cfg .cs-save .btn{margin-top:0}
+.cfg .cs-q{background:#FFF4E2;border:1px solid #EBCF9F;border-radius:14px;padding:12px 14px;font:500 13px/1.4 'DM Sans';color:#072E43}
+.cfg .cs-q b{font:700 14px 'Josefin Sans'}.cfg .cs-q ul{margin:6px 0 10px 18px;padding:0}.cfg .cs-q li{margin:3px 0}
+.cfg .cs-q .row2 .btn{margin:0}
+.cfg details.cs.dirty>summary .ct b:after{content:' · sin guardar';font:600 11px 'DM Sans';color:#B4553A}
+.cfg .cfg-undo{margin:18px 0 6px;text-align:center;font:500 12px/1.4 'DM Sans';color:#6A7C86}
+.cfg .cfg-undo span{display:inline-block;color:#0F4562;font-weight:700;text-decoration:underline;cursor:pointer}
+.cfg .cfg-undo small{display:block;font-size:11px}
 
 </style>
 </head><body>
@@ -4033,6 +4049,8 @@ var M77LOGO = {
       '<p class="t">' + (nueva ? '<b>' + esc(insNom(b)) + '</b>. ' + (medF(b, b.lvl) ? 'Te regalamos <b>' + fTxt(medF(b, b.lvl)) + '</b>. ' : '') : '') + (b.tiers ? (b.lvl >= 3 ? '¡La tienes en oro! Lo más alto.' : b.lvl ? 'Siguiente: ' + TIER[b.lvl + 1] + '.' : 'Aún no la tienes.') : esc(b.d) + '. ' + (b.on ? '' : 'Aún no la tienes.') + ' Medalla ' + RAR[b.rar].toLowerCase() + '.' + (medF(b) && !nueva ? ' Da ' + fTxt(medF(b)) + '.' : '')) + '</p>' + tiers + prog +
       (b.on ? '<div class="btn" data-act="ins-share" data-id="' + b.id + '" role="button" tabindex="0">Compartir en mis historias</div>' : '') + '<div class="btn ghost" data-act="close" role="button" tabindex="0">Listo</div></div>');
   }
+  // 13-dic-2026 (Fabricio): el día de su cumpleaños, al abrir la app se le abre una felicitación con su regalo (una vez al año)
+
   // avisa cada medalla nueva o que sube de nivel (la primera vez solo guarda las que ya tenía)
   
   // imagen 1080x1920 de la medalla para la historia de Instagram (con @muelle.77 para que nos etiqueten)
@@ -4852,7 +4870,7 @@ var M77LOGO = {
   var GED = [];
 
   // sorpresas del cofre (13-dic-2026): cada una con su interruptor; la de 1 ficha siempre queda prendida
-  var KED = [], KTIPO = [['fichas', 'Fichas'], ['sello', 'Sellos'], ['premio', 'Premio en caja']];
+  var KED = [], KTIPO = [['fichas', 'Fichas'], ['sello', 'Sellos'], ['premio', 'Premio en caja'], ['descuento', 'Descuento %']];
   function kedHtml() {
     var tot = KED.reduce(function (a, x) { return a + (x.on || x.fijo ? Math.max(0, +x.chance || 0) : 0); }, 0);
     return KED.map(function (x, i) {
@@ -4860,25 +4878,69 @@ var M77LOGO = {
       return '<div class="kit' + (on ? '' : ' off') + '"><div class="kh"><input class="field" id="k-n' + i + '" maxlength="40" placeholder="Nombre, ej. Postre gratis" value="' + esc(x.n || '') + '" aria-label="Nombre de la sorpresa ' + (i + 1) + '">' +
         (x.fijo ? '<span class="ksw on fx" title="Siempre prendida">Siempre</span>' : '<span class="ksw' + (on ? ' on' : '') + '" data-act="k-sw" data-i="' + i + '" role="switch" aria-checked="' + on + '" tabindex="0"><i></i></span>') + '</div>' +
         '<div class="row2" style="grid-template-columns:1.3fr 1fr;margin-top:6px"><div><label class="mini" for="k-t' + i + '">Tipo</label>' + (x.fijo ? '<input class="field" value="Fichas" disabled id="k-t' + i + '">' : '<select class="field" id="k-t' + i + '" data-k="tipo">' + KTIPO.map(function (t) { return '<option value="' + t[0] + '"' + (x.tipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select>') + '</div>' +
-        (x.tipo === 'premio' ? '<div><label class="mini" for="k-c' + i + '">Te cuesta</label><div class="pre"><span>$</span><input class="field" id="k-c' + i + '" inputmode="decimal" value="' + (x.costo || 0) + '"></div></div>' : '<div><label class="mini" for="k-v' + i + '">Cuántos</label><input class="field" id="k-v' + i + '" inputmode="numeric" value="' + (x.v || 1) + '"></div>') + '</div>' +
+        (x.tipo === 'premio' ? '<div><label class="mini" for="k-c' + i + '">Te cuesta</label><div class="pre"><span>$</span><input class="field" id="k-c' + i + '" inputmode="decimal" value="' + (x.costo || 0) + '"></div></div>' : x.tipo === 'descuento' ? '<div><label class="mini" for="k-v' + i + '">Descuento (%)</label><input class="field" id="k-v' + i + '" inputmode="numeric" value="' + (+x.v >= 5 ? x.v : 10) + '"></div>' : '<div><label class="mini" for="k-v' + i + '">Cuántos</label><input class="field" id="k-v' + i + '" inputmode="numeric" value="' + (x.v || 1) + '"></div>') + '</div>' +
+        (x.tipo === 'descuento' ? '<div class="row2" style="margin-top:6px"><div><label class="mini" for="k-c' + i + '">Te cuesta (aprox.)</label><div class="pre"><span>$</span><input class="field" id="k-c' + i + '" inputmode="decimal" value="' + (x.costo === undefined || x.costo === '' ? 2 : x.costo) + '"></div></div><p class="hint" style="margin:0;align-self:end">Código para la próxima cuenta desde la factura mínima. Vale 15 días.</p></div>' : '') +
         '<div class="row2" style="margin-top:6px"><div><label class="mini" for="k-p' + i + '">Sale de cada 100</label><input class="field" id="k-p' + i + '" inputmode="numeric" value="' + (x.chance || 0) + '"></div><div><label class="mini" for="k-m' + i + '">Máximo al mes</label><input class="field" id="k-m' + i + '" inputmode="numeric" placeholder="Sin tope" value="' + (+x.max ? x.max : '') + '"' + (x.tipo === 'fichas' ? ' disabled' : '') + '></div></div>' +
         '<div class="kf"><span>' + (on ? 'Hoy sale ' + pct + ' de cada 100 cofres' : 'Apagada: no sale') + '</span>' + (x.fijo ? '' : '<span data-act="k-del" data-i="' + i + '" role="button" tabindex="0" class="kdel">Eliminar</span>') + '</div></div>';
     }).join('') + (KED.length < 8 ? '<div class="btn ghost" data-act="k-add" role="button" tabindex="0" style="margin-top:8px">+ Agregar sorpresa</div>' : '') +
       '<p class="hint" id="k-avg">' + kedAvg() + '</p>';
   }
   function kedAvg() {
-    var tot = 0, c = 0; KED.forEach(function (x) { if (!(x.on || x.fijo)) return; var w = Math.max(0, +x.chance || 0); tot += w; if (x.tipo === 'premio') c += w * (+String(x.costo).replace(',', '.') || 0); });
+    var tot = 0, c = 0; KED.forEach(function (x) { if (!(x.on || x.fijo)) return; var w = Math.max(0, +x.chance || 0); tot += w; if (x.tipo === 'premio' || x.tipo === 'descuento') c += w * (+String(x.costo).replace(',', '.') || 0); });
     return 'Cada cofre te cuesta en promedio <b>' + money(tot ? c / tot : 0) + '</b> (sin contar fichas y sellos). Las sorpresas con costo dejan de salir al llegar a su máximo, al tope del mes o al tope de Control de costos; entonces sale +1 ficha.';
   }
   function kedLeer() {
     function v(id) { var e = $('#' + id); return e ? (e.value || '').trim() : ''; }
     return KED.map(function (x, i) {
       var tipo = x.fijo ? 'fichas' : (v('k-t' + i) || x.tipo);
-      return Object.assign({}, x, { n: v('k-n' + i), tipo: tipo, v: tipo === 'premio' ? 1 : (+v('k-v' + i) || x.v || 1), costo: tipo === 'premio' ? (v('k-c' + i) || x.costo || 0) : 0, chance: v('k-p' + i), max: tipo === 'fichas' ? 0 : (+v('k-m' + i) || 0) });
+      var vv = tipo === 'premio' ? 1 : (+v('k-v' + i) || x.v || 1); if (tipo === 'descuento' && x.tipo !== 'descuento') vv = 10;
+      return Object.assign({}, x, { n: v('k-n' + i), tipo: tipo, v: vv, costo: tipo === 'premio' || tipo === 'descuento' ? (v('k-c' + i) || (tipo === 'descuento' && x.tipo !== 'descuento' ? 2 : x.costo) || 0) : 0, chance: v('k-p' + i), max: tipo === 'fichas' ? 0 : (+v('k-m' + i) || 0) });
     });
   }
   
   // Ajustes del programa en tarjetas (13-dic-2026): cada tema en su tarjeta cerrada con un resumen; se abre una a la vez
+
+  function cfgLabel(el, d) {
+    var id = el.id, lb = id && $('label[for="' + id + '"]', d);
+    if (lb) return lb.textContent.trim();
+    var row = el.closest('.lvrow'); if (row) { var t = row.querySelector('span,b'); if (t) return t.textContent.trim(); }
+    var prev = el.previousElementSibling; if (prev && prev.classList.contains('mini')) return prev.textContent.trim();
+    return $('.ct b', d).textContent;
+  }
+  function cfgSnap(d) {
+    var out = [], kit = {}, seen = {};
+    $$('input,select,textarea,.osw.pick', $('.cb', d)).forEach(function (el) {
+      if (el.type === 'hidden' || el.closest('.cs-save')) return;
+      var v = el.classList.contains('osw') ? $$('.on', el).map(function (x) { return x.textContent.trim(); }).join(', ') : (el.type === 'checkbox' ? (el.checked ? 'sí' : 'no') : String(el.value || '').trim());
+      var grp = el.closest('#c-kit') ? 'Sorpresas del cofre' : el.closest('#c-games') ? 'Juegos del local' : el.closest('#c-pd') ? 'Días de juegos' : '';
+      if (grp) { kit[grp] = (kit[grp] || '') + '|' + v; return; }
+      if (el.closest('.osw.pick') && !el.classList.contains('osw')) return;
+      var key = el.id || ('x' + out.length); if (seen[key]) return; seen[key] = 1;
+      out.push({ k: key, l: cfgLabel(el, d), v: v });
+    });
+    Object.keys(kit).forEach(function (g) { out.push({ k: g, l: g, v: kit[g], grp: 1 }); });
+    return out;
+  }
+  function cfgCambios(d) {
+    if (!d._ov) return [];
+    var A = {}; d._ov.forEach(function (x) { A[x.k] = x; });
+    var r = [];
+    cfgSnap(d).forEach(function (x) {
+      var o = A[x.k]; if (o && o.v === x.v) return;
+      if (x.grp) r.push(x.l + ': cambiaron'); else r.push(x.l + ': ' + (o ? (o.v || '—') : '—') + ' → ' + (x.v || '—'));
+    });
+    return r;
+  }
+  
+  function csSave(btn) {
+    var d = btn.closest('details.cs'), ch = cfgCambios(d), q = $('.cs-q', d);
+    // se guarda todo junto: si otra tarjeta quedó con cambios sin guardar, también se muestran
+    $$('#ov-qr details.cs').forEach(function (o) { if (o !== d) cfgCambios(o).forEach(function (x) { ch.push($('.ct b', o).textContent + ' › ' + x); }); });
+    if (!ch.length) { $('.cs-save', d).hidden = true; return; }
+    q.innerHTML = '<b>¿Guardar estos cambios?</b><ul>' + ch.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="row2"><div class="btn ghost" data-act="cs-no" role="button" tabindex="0">Cancelar</div><div class="btn" data-act="cs-ok" role="button" tabindex="0">Sí, guardar</div></div>';
+    q.hidden = false; btn.hidden = true;
+  }
 
   /* ====================== Ideas de La Herencia (6-dic-2026) ====================== */
 
@@ -5099,6 +5161,9 @@ var M77LOGO = {
     if (act === 'inv-open') return openInvoice();
     if (act === 'inv') return stampInvoice();
     
+    if (act === 'cs-save') return csSave(t);
+    
+    if (act === 'cs-no') { var dq = t.closest('details.cs'); $('.cs-q', dq).hidden = true; $('[data-act="cs-save"]', dq).hidden = false; return; }
     if (act === 'gc-ok') return gcOk(t.getAttribute('data-id'));
     if (act === 'gc-no') return gcNo(t.getAttribute('data-id'));
     if (act === 'gc-find') return gcFind();
@@ -5124,6 +5189,7 @@ var M77LOGO = {
     if (act === 'turn-now') return giveTurn('now');
     if (act === 'turn-at') return giveTurn(($('#turn-at') || {}).value || '');
     if (act === 'turn-end') return endTurn(t.getAttribute('data-tid'));
+    if (act === 'bday-fichas') { closeOv(); location.hash = '#fotos'; return; }
     if (act === 'turn-try') return turnTry(t.getAttribute('data-tid'));
     if (act === 'turn-win') return turnWin(t.getAttribute('data-tid'), +t.getAttribute('data-id'));
     if (act === 'vf') { VF = t.getAttribute('data-v');  }
@@ -5317,7 +5383,7 @@ var M77LOGO = {
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 <script>/* se actualiza sola: si publicamos una versión nueva, la carga al volver a la app (nunca con una hoja abierta o escribiendo) */
-window.M77BUILD='030f4aa4fa26';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
+window.M77BUILD='72143ba57b9f';(function(){if(location.protocol==='file:')return;var busy=0;function libre(){var a=document.activeElement;return !document.querySelector('.ov:not([hidden])')&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))}
 function chk(){if(busy||document.hidden)return;busy=1;fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.v&&j.v!==window.M77BUILD&&libre()){var k='m77upd';try{if(sessionStorage.getItem(k)===j.v)return;sessionStorage.setItem(k,j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(function(){busy=0})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});setInterval(chk,180000);setTimeout(chk,8000)})();</script>
 </body></html>
